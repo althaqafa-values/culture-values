@@ -10,6 +10,7 @@
 <title id="site-browser-title">الثقافة والقيم | منصة الأنشطة والنقاط</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#080c1a;--panel:#10162c;--panel2:#151b34;--stroke:#303651;--purple:#8b5cf6;--purple2:#5325ad;--gold:#f3bd59;--text:#f4f1ff;--muted:#aaaec8;--green:#20c987;--red:#ff617a;--blue:#65a8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 65% -20%,#292052 0%,#090d1c 55%,#070b18 100%);color:var(--text);font-family:Tajawal,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:#b9a5ff}h1,h2,h3,p{margin-top:0}.hidden{display:none!important}
@@ -653,6 +654,49 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
 .push-status.ok{color:var(--green);border-color:var(--green)}
 .push-inline-list .listitem{margin-bottom:7px}
 @media(max-width:550px){.push-options{grid-template-columns:1fr}.push-settings .actions .btn{width:100%}}
+
+/* ===== اختبار الحفظ ===== */
+.hifz-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hifz-level{border:1px solid #6b528d;border-radius:16px;padding:22px 12px;background:linear-gradient(155deg,#27214a,#171d38);color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:.15s}
+.hifz-level:hover{transform:translateY(-2px);border-color:#a68bff;filter:brightness(1.12)}
+.hifz-level i{font-size:30px;color:var(--gold)}
+.hifz-level strong{font-size:18px}
+.hifz-level span{color:#d8ccff;font-size:14px}
+.hifz-level small{color:var(--muted)}
+.hifz-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.hifz-dot{width:34px;height:34px;border-radius:9px;border:1px solid #454369;background:#17182e;color:#cfc8ee;font-weight:800;font-size:13px;padding:0}
+.hifz-dot.done{background:#123526;border-color:#24513b;color:#54e5ad}
+.hifz-dot.current{box-shadow:0 0 0 2px #ad86ef;background:#3a2a73;color:#fff}
+.hifz-qhead{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hifz-hint{color:var(--muted);margin:6px 0 10px;font-size:14px}
+.hifz-prompt{border:1px solid #6b528d;border-radius:14px;padding:18px 20px;background:rgba(139,92,246,.12);font-family:'Amiri','Traditional Arabic',Tajawal,serif;font-size:clamp(21px,3.4vw,28px);line-height:2.2;font-weight:700}
+.hifz-gap{color:var(--gold);letter-spacing:3px}
+.hifz-answer{min-height:130px;font-family:'Amiri','Traditional Arabic',Tajawal,serif;font-size:21px;line-height:2}
+.hifz-tools .btn{flex:0 1 auto}
+.hifz-tools .btn.listening{background:#7d2c49;border-color:#ff617a;animation:hifzPulse 1.2s infinite}
+@keyframes hifzPulse{0%,100%{box-shadow:0 0 0 0 #ff617a66}50%{box-shadow:0 0 0 9px #ff617a00}}
+.hifz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.hifz-nav .btn{min-width:120px}
+.hifz-score{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 14px}
+.hifz-score strong{font-size:54px;line-height:1}
+.hifz-score span{font-size:20px;color:var(--muted)}
+.hifz-score em{font-style:normal;font-size:20px;font-weight:800;padding:4px 12px;border-radius:10px;background:#ffffff14}
+.hifz-score.green strong,.hifz-score.green em{color:var(--green)}
+.hifz-score.gold strong,.hifz-score.gold em{color:var(--gold)}
+.hifz-score.red strong,.hifz-score.red em{color:var(--red)}
+.hifz-summary{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hifz-result-head{text-align:center}
+.hifz-result-head h3{justify-content:center}
+.hifz-result-head .actions{justify-content:center}
+.hifz-review{margin-top:12px}
+.hifz-review.right{border-color:#24513b}
+.hifz-review.wrong{border-color:#72304b}
+.hifz-rlabel{font-size:12px;color:var(--muted);margin:12px 0 4px}
+.hifz-rtext{font-family:'Amiri','Traditional Arabic',Tajawal,serif;font-size:20px;line-height:2;border-radius:10px;padding:8px 12px;background:#ffffff0d}
+.hifz-rtext.correct{background:#12352655;border:1px solid #24513b}
+.hifz-rtext.mine{background:#40203155;border:1px solid #72304b}
+.hifz-review.right .hifz-rtext.mine{background:#12352655;border-color:#24513b}
+@media(max-width:680px){.hifz-levels{grid-template-columns:1fr}.hifz-nav .btn{min-width:0;flex:1}}
 </style>
 </head>
 <body>
@@ -824,6 +868,7 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
   <button class="nav" data-page="daily-activities"><i class="fa-solid fa-calendar-days"></i><span>جدول الأنشطة</span></button>
   <button class="nav" data-page="contests"><i class="fa-solid fa-trophy"></i><span>المسابقات</span></button>
   <button class="nav" data-page="questions"><i class="fa-solid fa-circle-question"></i><span>الأسئلة والتقييم</span></button>
+  <button class="nav" data-page="hifz"><i class="fa-solid fa-book-quran"></i><span>اختبار الحفظ</span></button>
   <button class="nav" data-page="announcements"><i class="fa-solid fa-bullhorn"></i><span>الإعلانات</span></button>
   <button class="nav" data-page="notifications"><i class="fa-solid fa-bell"></i><span>إشعاراتي <span id="unread-num"></span></span></button>
   <button class="nav editor-nav" data-page="attendance-report"><i class="fa-solid fa-clipboard-user"></i><span>سجل الحضور والغياب</span></button>
@@ -978,6 +1023,7 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
    <div id="question-submissions-list" style="margin-top:12px"></div>
   </div>
  </section>
+ <section id="page-hifz" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-book-quran"></i>اختبار حفظ الأربعين النووية</h2><div id="hifz-root"></div></section>
  <section id="page-announcements" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-bullhorn"></i>لوحة الإعلانات</h2><div class="card editor-only"><h3>نشر إعلان جديد</h3><div class="field"><label>عنوان الإعلان</label><input class="input" id="announce-title" maxlength="120"></div><div class="field"><label>التفاصيل</label><textarea id="announce-body" maxlength="2000"></textarea></div><div class="field"><label>تاريخ ووقت انتهاء الإعلان</label><input id="announce-expires" type="datetime-local" class="input" required><small class="muted">سيختفي الإعلان تلقائيًا من شريط الإعلانات وقائمة الطلاب بعد انتهاء الوقت. الإعلانات القديمة بلا تاريخ انتهاء ستظل معروضة حتى تُحذف.</small></div><button class="btn" onclick="postAnnouncement()">نشر الإعلان</button></div><div id="announcements-list" style="margin-top:14px"></div></section>
  <section id="page-notifications" class="page hidden">
 <h2 class="page-head"><i class="fa-solid fa-bell"></i>إشعاراتي</h2>
@@ -1095,7 +1141,7 @@ function notify(msg,err=false){let el=$('toast');el.textContent=msg;el.style.bor
 
 // إعدادات واجهة الموقع — بيانات عامة آمنة (لا تحتوي على معلومات طلاب).
 const DEFAULT_SITE_SETTINGS={siteName:'الثقافة والقيم',siteDescription:'منصة تعزز القيم وتنمّي الثقافة وتجمعنا على الخير',logoUrl:'',defaultTheme:'black',hiddenSections:[],navOrder:[]};
-const VISIBLE_SECTIONS=['members','groups','attendance','speeches','daily-activities','contests','questions','announcements','statistics'];
+const VISIBLE_SECTIONS=['members','groups','attendance','speeches','daily-activities','contests','questions','hifz','announcements','statistics'];
 const THEME_OPTIONS=['black','white','blue','purple','green','red','pink','gold','cyan','gray'];
 let siteSettings={...DEFAULT_SITE_SETTINGS};
 let settingsDraftOrder=[],settingsDraftHidden=new Set(),settingsEditorDirty=false;
@@ -1600,7 +1646,7 @@ $('mobile-menu-toggle').addEventListener('click',()=>setMobileMenu(!$('site-side
 $('mobile-nav-scrim').addEventListener('click',()=>setMobileMenu(false));
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){setMobileMenu(false);closeQuestionReopenManager();}});
 window.addEventListener('resize',()=>{if(window.innerWidth>680)setMobileMenu(false);});
-function showPage(page){if(!me)return;const allowed=['dashboard','members','groups','attendance','speeches','daily-activities','contests','announcements','questions','notifications','statistics','appearance'];if(editor())allowed.push('points','history','attendance-report');if(owner())allowed.push('backups','activity','site-settings');if(!allowed.includes(page)||(!editor()&&siteSettings.hiddenSections.includes(page)))page='dashboard';currentPage=page;setMobileMenu(false);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+page));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='notifications')markRead();renderPage();window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(page){if(!me)return;const allowed=['dashboard','members','groups','attendance','speeches','daily-activities','contests','announcements','questions','hifz','notifications','statistics','appearance'];if(editor())allowed.push('points','history','attendance-report');if(owner())allowed.push('backups','activity','site-settings');if(!allowed.includes(page)||(!editor()&&siteSettings.hiddenSections.includes(page)))page='dashboard';currentPage=page;setMobileMenu(false);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+page));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='notifications')markRead();renderPage();window.scrollTo({top:0,behavior:'smooth'});}
 // ربط عناصر القائمة الجانبية بالنقر، بما فيها النصوص والأيقونات
 $('nav-list').addEventListener('click',event=>{
  const button=event.target.closest('button.nav[data-page]');
@@ -1609,7 +1655,7 @@ $('nav-list').addEventListener('click',event=>{
  showPage(button.dataset.page);
 });
 function rerender(){if(!me)return;renderDashboard();renderPage();renderNotifications(false);updateGroupChoiceUI();}
-function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
+function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,hifz:renderHifz,announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
 async function handleLogout(){setMobileMenu(false);closeWelcomeScreen();if(me&&getPushTokenInfo())await disableDeviceNotifications();await signOut(auth);}
 authPersistenceReady.then(()=>onAuthStateChanged(auth,async u=>{if(creating||emailLinkOnPage)return;if(!u){closeWelcomeScreen();cvwShownThisPage=false;bootId++;clearSubscriptions();me=null;users=[];groups=[];questionFeedState='loading';groupChoiceDismissed=false;groupChoiceSaving=false;$('group-choice-overlay').classList.add('hidden');pointsHidden=false;pointLogs=[];dailyActivities=[];platformQuestions=[];myQuestionReceipts=[];myQuestionReopens=[];allQuestionSubmissions=[];closeQuestionReopenManager();announcedIds.clear();announcementsInitialized=false;closeAnnouncementPopup();$('app-shell').classList.add('hidden');$('auth-wrap').classList.remove('hidden');switchAuth('login');if(new URLSearchParams(location.search).has('attendance'))$('login-attendance-hint').classList.remove('hidden');return;}await activate(u);if(!persistentLoginAvailable&&me)notify('المتصفح لا يسمح بحفظ الدخول دائمًا؛ استخدم الوضع العادي وفعّل تخزين بيانات الموقع.',true);}));
 async function updatePresence(){if(!me)return;try{await updateDoc(doc(db,'users',me.id),{lastSeen:serverTimestamp()});}catch(e){console.warn('presence',e);}}
@@ -2621,8 +2667,464 @@ async function restoreGroupsFromBackup(event){
  }catch(e){notify(errorText(e),true);}
 }
 
+const HIFZ_HADITHS=[
+{n:1,src:'رواه البخاري ومسلم',intro:'عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ:',segs:[
+'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ،',
+'وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى،',
+'فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ،',
+'وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا،',
+'فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.']},
+{n:2,src:'رواه مسلم',intro:'عَنْ عُمَرَ رَضِيَ اللَّهُ عَنْهُ أَيْضًا قَالَ:',segs:[
+'بَيْنَمَا نَحْنُ جُلُوسٌ عِنْدَ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ذَاتَ يَوْمٍ،',
+'إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ،',
+'شَدِيدُ سَوَادِ الشَّعَرِ،',
+'لَا يُرَى عَلَيْهِ أَثَرُ السَّفَرِ،',
+'وَلَا يَعْرِفُهُ مِنَّا أَحَدٌ،',
+'حَتَّى جَلَسَ إِلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ،',
+'فَأَسْنَدَ رُكْبَتَيْهِ إِلَى رُكْبَتَيْهِ،',
+'وَوَضَعَ كَفَّيْهِ عَلَى فَخِذَيْهِ،',
+'وَقَالَ: يَا مُحَمَّدُ أَخْبِرْنِي عَنِ الْإِسْلَامِ،',
+'فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: الْإِسْلَامُ أَنْ تَشْهَدَ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ،',
+'وَتُقِيمَ الصَّلَاةَ، وَتُؤْتِيَ الزَّكَاةَ، وَتَصُومَ رَمَضَانَ، وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلًا،',
+'قَالَ: صَدَقْتَ، فَعَجِبْنَا لَهُ يَسْأَلُهُ وَيُصَدِّقُهُ،',
+'قَالَ: فَأَخْبِرْنِي عَنِ الْإِيمَانِ،',
+'قَالَ: أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ،',
+'قَالَ: صَدَقْتَ، قَالَ: فَأَخْبِرْنِي عَنِ الْإِحْسَانِ،',
+'قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ،',
+'قَالَ: فَأَخْبِرْنِي عَنِ السَّاعَةِ،',
+'قَالَ: مَا الْمَسْؤُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ،',
+'قَالَ: فَأَخْبِرْنِي عَنْ أَمَارَاتِهَا،',
+'قَالَ: أَنْ تَلِدَ الْأَمَةُ رَبَّتَهَا، وَأَنْ تَرَى الْحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ الشَّاءِ يَتَطَاوَلُونَ فِي الْبُنْيَانِ،',
+'ثُمَّ انْطَلَقَ، فَلَبِثْتُ مَلِيًّا،',
+'ثُمَّ قَالَ: يَا عُمَرُ أَتَدْرِي مَنِ السَّائِلُ؟ قُلْتُ: اللَّهُ وَرَسُولُهُ أَعْلَمُ،',
+'قَالَ: فَإِنَّهُ جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ.']},
+{n:3,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللَّهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ:',segs:[
+'بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ:',
+'شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ،',
+'وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ،',
+'وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ.']},
+{n:4,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي عَبْدِ الرَّحْمَنِ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: حَدَّثَنَا رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَهُوَ الصَّادِقُ الْمَصْدُوقُ:',segs:[
+'إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا نُطْفَةً،',
+'ثُمَّ يَكُونُ عَلَقَةً مِثْلَ ذَلِكَ،',
+'ثُمَّ يَكُونُ مُضْغَةً مِثْلَ ذَلِكَ،',
+'ثُمَّ يُرْسَلُ إِلَيْهِ الْمَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ،',
+'وَيُؤْمَرُ بِأَرْبَعِ كَلِمَاتٍ: بِكَتْبِ رِزْقِهِ، وَأَجَلِهِ، وَعَمَلِهِ، وَشَقِيٌّ أَمْ سَعِيدٌ،',
+'فَوَاللَّهِ الَّذِي لَا إِلَهَ غَيْرُهُ إِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ،',
+'فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ فَيَدْخُلُهَا،',
+'وَإِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ حَتَّى مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ،',
+'فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ فَيَدْخُلُهَا.']},
+{n:5,src:'رواه البخاري ومسلم',intro:'عَنْ أُمِّ الْمُؤْمِنِينَ أُمِّ عَبْدِ اللَّهِ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا',
+'مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ.']},
+{n:6,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي عَبْدِ اللَّهِ النُّعْمَانِ بْنِ بَشِيرٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ:',segs:[
+'إِنَّ الْحَلَالَ بَيِّنٌ، وَإِنَّ الْحَرَامَ بَيِّنٌ،',
+'وَبَيْنَهُمَا أُمُورٌ مُشْتَبِهَاتٌ لَا يَعْلَمُهُنَّ كَثِيرٌ مِنَ النَّاسِ،',
+'فَمَنِ اتَّقَى الشُّبُهَاتِ فَقَدِ اسْتَبْرَأَ لِدِينِهِ وَعِرْضِهِ،',
+'وَمَنْ وَقَعَ فِي الشُّبُهَاتِ وَقَعَ فِي الْحَرَامِ،',
+'كَالرَّاعِي يَرْعَى حَوْلَ الْحِمَى يُوشِكُ أَنْ يَرْتَعَ فِيهِ،',
+'أَلَا وَإِنَّ لِكُلِّ مَلِكٍ حِمًى، أَلَا وَإِنَّ حِمَى اللَّهِ مَحَارِمُهُ،',
+'أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ،',
+'وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ.']},
+{n:7,src:'رواه مسلم',intro:'عَنْ أَبِي رُقَيَّةَ تَمِيمِ بْنِ أَوْسٍ الدَّارِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّ النَّبِيَّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'الدِّينُ النَّصِيحَةُ،',
+'قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ',
+'وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ.']},
+{n:8,src:'رواه البخاري ومسلم',intro:'عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ،',
+'وَيُقِيمُوا الصَّلَاةَ، وَيُؤْتُوا الزَّكَاةَ،',
+'فَإِذَا فَعَلُوا ذَلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ إِلَّا بِحَقِّ الْإِسْلَامِ،',
+'وَحِسَابُهُمْ عَلَى اللَّهِ تَعَالَى.']},
+{n:9,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي هُرَيْرَةَ عَبْدِ الرَّحْمَنِ بْنِ صَخْرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَقُولُ:',segs:[
+'مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ،',
+'وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ،',
+'فَإِنَّمَا أَهْلَكَ الَّذِينَ مِنْ قَبْلِكُمْ كَثْرَةُ مَسَائِلِهِمْ،',
+'وَاخْتِلَافُهُمْ عَلَى أَنْبِيَائِهِمْ.']},
+{n:10,src:'رواه مسلم',intro:'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا،',
+'وَإِنَّ اللَّهَ أَمَرَ الْمُؤْمِنِينَ بِمَا أَمَرَ بِهِ الْمُرْسَلِينَ،',
+'فَقَالَ تَعَالَى: {يَا أَيُّهَا الرُّسُلُ كُلُوا مِنَ الطَّيِّبَاتِ وَاعْمَلُوا صَالِحًا}،',
+'وَقَالَ تَعَالَى: {يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ}،',
+'ثُمَّ ذَكَرَ الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ،',
+'يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ: يَا رَبِّ، يَا رَبِّ،',
+'وَمَطْعَمُهُ حَرَامٌ، وَمَشْرَبُهُ حَرَامٌ، وَمَلْبَسُهُ حَرَامٌ، وَغُذِيَ بِالْحَرَامِ،',
+'فَأَنَّى يُسْتَجَابُ لِذَلِكَ؟']},
+{n:11,src:'رواه الترمذي والنسائي، وقال الترمذي: حديث حسن صحيح',intro:'عَنْ أَبِي مُحَمَّدٍ الْحَسَنِ بْنِ عَلِيِّ بْنِ أَبِي طَالِبٍ سِبْطِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَرَيْحَانَتِهِ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: حَفِظْتُ مِنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'دَعْ مَا يَرِيبُكَ',
+'إِلَى مَا لَا يَرِيبُكَ.']},
+{n:12,src:'حديث حسن، رواه الترمذي وغيره',intro:'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ',
+'تَرْكُهُ مَا لَا يَعْنِيهِ.']},
+{n:13,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي حَمْزَةَ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ خَادِمِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'لَا يُؤْمِنُ أَحَدُكُمْ',
+'حَتَّى يُحِبَّ لِأَخِيهِ',
+'مَا يُحِبُّ لِنَفْسِهِ.']},
+{n:14,src:'رواه البخاري ومسلم',intro:'عَنِ ابْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ يَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنِّي رَسُولُ اللَّهِ،',
+'إِلَّا بِإِحْدَى ثَلَاثٍ:',
+'الثَّيِّبُ الزَّانِي، وَالنَّفْسُ بِالنَّفْسِ،',
+'وَالتَّارِكُ لِدِينِهِ الْمُفَارِقُ لِلْجَمَاعَةِ.']},
+{n:15,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ،',
+'وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ،',
+'وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ.']},
+{n:16,src:'رواه البخاري',intro:'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: أَوْصِنِي، قَالَ:',segs:[
+'لَا تَغْضَبْ،',
+'فَرَدَّدَ مِرَارًا،',
+'قَالَ: لَا تَغْضَبْ.']},
+{n:17,src:'رواه مسلم',intro:'عَنْ أَبِي يَعْلَى شَدَّادِ بْنِ أَوْسٍ رَضِيَ اللَّهُ عَنْهُ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ،',
+'فَإِذَا قَتَلْتُمْ فَأَحْسِنُوا الْقِتْلَةَ،',
+'وَإِذَا ذَبَحْتُمْ فَأَحْسِنُوا الذِّبْحَةَ،',
+'وَلْيُحِدَّ أَحَدُكُمْ شَفْرَتَهُ، وَلْيُرِحْ ذَبِيحَتَهُ.']},
+{n:18,src:'رواه الترمذي، وقال: حديث حسن صحيح',intro:'عَنْ أَبِي ذَرٍّ جُنْدَبِ بْنِ جُنَادَةَ، وَأَبِي عَبْدِ الرَّحْمَنِ مُعَاذِ بْنِ جَبَلٍ رَضِيَ اللَّهُ عَنْهُمَا عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ،',
+'وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا،',
+'وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ.']},
+{n:19,src:'رواه الترمذي، وقال: حديث حسن صحيح',intro:'عَنْ عَبْدِ اللَّهِ بْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: كُنْتُ خَلْفَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَوْمًا فَقَالَ:',segs:[
+'يَا غُلَامُ، إِنِّي أُعَلِّمُكَ كَلِمَاتٍ:',
+'احْفَظِ اللَّهَ يَحْفَظْكَ،',
+'احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ،',
+'إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ،',
+'وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ،',
+'وَاعْلَمْ أَنَّ الْأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ،',
+'وَإِنِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ،',
+'رُفِعَتِ الْأَقْلَامُ وَجَفَّتِ الصُّحُفُ.']},
+{n:20,src:'رواه البخاري',intro:'عَنْ أَبِي مَسْعُودٍ عُقْبَةَ بْنِ عَمْرٍو الْأَنْصَارِيِّ الْبَدْرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى:',
+'إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ.']},
+{n:21,src:'رواه مسلم',intro:'عَنْ أَبِي عَمْرٍو، وَقِيلَ: أَبِي عَمْرَةَ سُفْيَانَ بْنِ عَبْدِ اللَّهِ رَضِيَ اللَّهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللَّهِ، قُلْ لِي فِي الْإِسْلَامِ قَوْلًا لَا أَسْأَلُ عَنْهُ أَحَدًا غَيْرَكَ، قَالَ:',segs:[
+'قُلْ: آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ.']},
+{n:22,src:'رواه مسلم',intro:'عَنْ أَبِي عَبْدِ اللَّهِ جَابِرِ بْنِ عَبْدِ اللَّهِ الْأَنْصَارِيِّ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَجُلًا سَأَلَ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فَقَالَ:',segs:[
+'أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ، وَصُمْتُ رَمَضَانَ،',
+'وَأَحْلَلْتُ الْحَلَالَ، وَحَرَّمْتُ الْحَرَامَ،',
+'وَلَمْ أَزِدْ عَلَى ذَلِكَ شَيْئًا، أَأَدْخُلُ الْجَنَّةَ؟',
+'قَالَ: نَعَمْ.']},
+{n:23,src:'رواه مسلم',intro:'عَنْ أَبِي مَالِكٍ الْحَارِثِ بْنِ عَاصِمٍ الْأَشْعَرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ،',
+'وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلَآنِ - أَوْ تَمْلَأُ - مَا بَيْنَ السَّمَاءِ وَالْأَرْضِ،',
+'وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ،',
+'وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ،',
+'كُلُّ النَّاسِ يَغْدُو، فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا.']},
+{n:24,src:'رواه مسلم',intro:'عَنْ أَبِي ذَرٍّ الْغِفَارِيِّ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِيمَا يَرْوِيهِ عَنْ رَبِّهِ تَبَارَكَ وَتَعَالَى أَنَّهُ قَالَ:',segs:[
+'يَا عِبَادِي، إِنِّي حَرَّمْتُ الظُّلْمَ عَلَى نَفْسِي، وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا فَلَا تَظَالَمُوا،',
+'يَا عِبَادِي، كُلُّكُمْ ضَالٌّ إِلَّا مَنْ هَدَيْتُهُ، فَاسْتَهْدُونِي أَهْدِكُمْ،',
+'يَا عِبَادِي، كُلُّكُمْ جَائِعٌ إِلَّا مَنْ أَطْعَمْتُهُ، فَاسْتَطْعِمُونِي أُطْعِمْكُمْ،',
+'يَا عِبَادِي، كُلُّكُمْ عَارٍ إِلَّا مَنْ كَسَوْتُهُ، فَاسْتَكْسُونِي أَكْسُكُمْ،',
+'يَا عِبَادِي، إِنَّكُمْ تُخْطِئُونَ بِاللَّيْلِ وَالنَّهَارِ، وَأَنَا أَغْفِرُ الذُّنُوبَ جَمِيعًا، فَاسْتَغْفِرُونِي أَغْفِرْ لَكُمْ،',
+'يَا عِبَادِي، إِنَّكُمْ لَنْ تَبْلُغُوا ضَرِّي فَتَضُرُّونِي، وَلَنْ تَبْلُغُوا نَفْعِي فَتَنْفَعُونِي،',
+'يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَى أَتْقَى قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ مَا زَادَ ذَلِكَ فِي مُلْكِي شَيْئًا،',
+'يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَى أَفْجَرِ قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ مَا نَقَصَ ذَلِكَ مِنْ مُلْكِي شَيْئًا،',
+'يَا عِبَادِي، لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ قَامُوا فِي صَعِيدٍ وَاحِدٍ فَسَأَلُونِي فَأَعْطَيْتُ كُلَّ وَاحِدٍ مَسْأَلَتَهُ مَا نَقَصَ ذَلِكَ مِمَّا عِنْدِي إِلَّا كَمَا يَنْقُصُ الْمِخْيَطُ إِذَا أُدْخِلَ الْبَحْرَ،',
+'يَا عِبَادِي، إِنَّمَا هِيَ أَعْمَالُكُمْ أُحْصِيهَا لَكُمْ ثُمَّ أُوَفِّيكُمْ إِيَّاهَا، فَمَنْ وَجَدَ خَيْرًا فَلْيَحْمَدِ اللَّهَ، وَمَنْ وَجَدَ غَيْرَ ذَلِكَ فَلَا يَلُومَنَّ إِلَّا نَفْسَهُ.']},
+{n:25,src:'رواه مسلم',intro:'عَنْ أَبِي ذَرٍّ رَضِيَ اللَّهُ عَنْهُ أَيْضًا أَنَّ نَاسًا مِنْ أَصْحَابِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالُوا لِلنَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'يَا رَسُولَ اللَّهِ، ذَهَبَ أَهْلُ الدُّثُورِ بِالْأُجُورِ،',
+'يُصَلُّونَ كَمَا نُصَلِّي، وَيَصُومُونَ كَمَا نَصُومُ،',
+'وَيَتَصَدَّقُونَ بِفُضُولِ أَمْوَالِهِمْ،',
+'قَالَ: أَوَلَيْسَ قَدْ جَعَلَ اللَّهُ لَكُمْ مَا تَصَّدَّقُونَ؟',
+'إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً،',
+'وَكُلِّ تَحْمِيدَةٍ صَدَقَةً، وَكُلِّ تَهْلِيلَةٍ صَدَقَةً،',
+'وَأَمْرٌ بِالْمَعْرُوفِ صَدَقَةٌ، وَنَهْيٌ عَنْ مُنْكَرٍ صَدَقَةٌ،',
+'وَفِي بُضْعِ أَحَدِكُمْ صَدَقَةٌ،',
+'قَالُوا: يَا رَسُولَ اللَّهِ، أَيَأْتِي أَحَدُنَا شَهْوَتَهُ وَيَكُونُ لَهُ فِيهَا أَجْرٌ؟',
+'قَالَ: أَرَأَيْتُمْ لَوْ وَضَعَهَا فِي حَرَامٍ أَكَانَ عَلَيْهِ وِزْرٌ؟',
+'فَكَذَلِكَ إِذَا وَضَعَهَا فِي الْحَلَالِ كَانَ لَهُ أَجْرٌ.']},
+{n:26,src:'رواه البخاري ومسلم',intro:'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ:',segs:[
+'كُلُّ سُلَامَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ،',
+'كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ تَعْدِلُ بَيْنَ اثْنَيْنِ صَدَقَةٌ،',
+'وَتُعِينُ الرَّجُلَ فِي دَابَّتِهِ فَتَحْمِلُهُ عَلَيْهَا أَوْ تَرْفَعُ لَهُ عَلَيْهَا مَتَاعَهُ صَدَقَةٌ،',
+'وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ،',
+'وَبِكُلِّ خُطْوَةٍ تَمْشِيهَا إِلَى الصَّلَاةِ صَدَقَةٌ،',
+'وَتُمِيطُ الْأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ.']},
+{n:27,src:'رواه مسلم',intro:'عَنِ النَّوَّاسِ بْنِ سَمْعَانَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'الْبِرُّ حُسْنُ الْخُلُقِ،',
+'وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ',
+'وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ.']},
+{n:28,src:'رواه أبو داود والترمذي، وقال: حديث حسن صحيح',intro:'عَنْ أَبِي نَجِيحٍ الْعِرْبَاضِ بْنِ سَارِيَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: وَعَظَنَا رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَوْعِظَةً وَجِلَتْ مِنْهَا الْقُلُوبُ، وَذَرَفَتْ مِنْهَا الْعُيُونُ، فَقُلْنَا: يَا رَسُولَ اللَّهِ، كَأَنَّهَا مَوْعِظَةُ مُوَدِّعٍ فَأَوْصِنَا، قَالَ:',segs:[
+'أُوصِيكُمْ بِتَقْوَى اللَّهِ،',
+'وَالسَّمْعِ وَالطَّاعَةِ وَإِنْ تَأَمَّرَ عَلَيْكُمْ عَبْدٌ،',
+'فَإِنَّهُ مَنْ يَعِشْ مِنْكُمْ فَسَيَرَى اخْتِلَافًا كَثِيرًا،',
+'فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ،',
+'عَضُّوا عَلَيْهَا بِالنَّوَاجِذِ،',
+'وَإِيَّاكُمْ وَمُحْدَثَاتِ الْأُمُورِ،',
+'فَإِنَّ كُلَّ بِدْعَةٍ ضَلَالَةٌ.']},
+{n:29,src:'رواه الترمذي، وقال: حديث حسن صحيح',intro:'عَنْ مُعَاذِ بْنِ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللَّهِ، أَخْبِرْنِي بِعَمَلٍ يُدْخِلُنِي الْجَنَّةَ وَيُبَاعِدُنِي مِنَ النَّارِ، قَالَ:',segs:[
+'لَقَدْ سَأَلْتَ عَنْ عَظِيمٍ، وَإِنَّهُ لَيَسِيرٌ عَلَى مَنْ يَسَّرَهُ اللَّهُ عَلَيْهِ:',
+'تَعْبُدُ اللَّهَ لَا تُشْرِكُ بِهِ شَيْئًا، وَتُقِيمُ الصَّلَاةَ، وَتُؤْتِي الزَّكَاةَ، وَتَصُومُ رَمَضَانَ، وَتَحُجُّ الْبَيْتَ،',
+'ثُمَّ قَالَ: أَلَا أَدُلُّكَ عَلَى أَبْوَابِ الْخَيْرِ؟',
+'الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ كَمَا يُطْفِئُ الْمَاءُ النَّارَ،',
+'وَصَلَاةُ الرَّجُلِ فِي جَوْفِ اللَّيْلِ،',
+'ثُمَّ تَلَا: {تَتَجَافَى جُنُوبُهُمْ عَنِ الْمَضَاجِعِ} حَتَّى بَلَغَ {يَعْمَلُونَ}،',
+'ثُمَّ قَالَ: أَلَا أُخْبِرُكَ بِرَأْسِ الْأَمْرِ وَعَمُودِهِ وَذِرْوَةِ سَنَامِهِ؟ قُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، قَالَ:',
+'رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ،',
+'ثُمَّ قَالَ: أَلَا أُخْبِرُكَ بِمِلَاكِ ذَلِكَ كُلِّهِ؟ فَقُلْتُ: بَلَى يَا رَسُولَ اللَّهِ، فَأَخَذَ بِلِسَانِهِ وَقَالَ: كُفَّ عَلَيْكَ هَذَا،',
+'فَقُلْتُ: يَا نَبِيَّ اللَّهِ، وَإِنَّا لَمُؤَاخَذُونَ بِمَا نَتَكَلَّمُ بِهِ؟ فَقَالَ: ثَكِلَتْكَ أُمُّكَ يَا مُعَاذُ،',
+'وَهَلْ يَكُبُّ النَّاسَ فِي النَّارِ عَلَى وُجُوهِهِمْ - أَوْ قَالَ: عَلَى مَنَاخِرِهِمْ - إِلَّا حَصَائِدُ أَلْسِنَتِهِمْ؟']},
+{n:30,src:'حديث حسن، رواه الدارقطني وغيره',intro:'عَنْ أَبِي ثَعْلَبَةَ الْخُشَنِيِّ جُرْثُومِ بْنِ نَاشِرٍ رَضِيَ اللَّهُ عَنْهُ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ:',segs:[
+'إِنَّ اللَّهَ تَعَالَى فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا،',
+'وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا،',
+'وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا،',
+'وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا.']}
+];
+
+/* ===== اختبار حفظ الأربعين النووية ===== */
+const HIFZ_LEVELS=[{id:1,count:10,label:'المستوى الأول',icon:'fa-seedling'},{id:2,count:20,label:'المستوى الثاني',icon:'fa-leaf'},{id:3,count:30,label:'المستوى الثالث',icon:'fa-tree'}];
+let hifzState=null;
+let hifzRec=null,hifzListening=false,hifzMicBase='';
+const hifzEl=id=>document.getElementById(id);
+const hifzEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hifzNorm(s){
+ return String(s||'')
+  .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+const hifzWords=s=>hifzNorm(s).split(' ').filter(Boolean);
+function hifzLev(a,b){
+ const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+ let prev=Array.from({length:n+1},(_,i)=>i);
+ for(let i=1;i<=m;i++){
+  const cur=[i];
+  for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=cur;
+ }
+ return prev[n];
+}
+/* تساهل بسيط مع أخطاء التعرف الصوتي: كلمة طويلة بفرق حرف واحد تُعتبر صحيحة */
+const hifzSame=(a,b)=>a===b||(a.length>=5&&b.length>=5&&hifzLev(a,b)<=1);
+function hifzLcs(A,B){
+ const dp=Array.from({length:A.length+1},()=>new Array(B.length+1).fill(0));
+ for(let i=1;i<=A.length;i++)for(let j=1;j<=B.length;j++)
+  dp[i][j]=hifzSame(A[i-1],B[j-1])?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+ return dp[A.length][B.length];
+}
+function hifzGrade(q){
+ const E=hifzWords(q.expected);
+ let S=hifzWords(q.answer);
+ if(!S.length)return{status:'empty',ratio:0};
+ /* لو الطالب أعاد آخر كلمات السؤال قبل ما يكمل، نتجاهلها */
+ const tail=hifzWords(q.promptPlain).slice(-6);
+ for(let m=Math.min(tail.length,S.length);m>=2;m--){
+  const t=tail.slice(-m);
+  if(t.every((w,i)=>hifzSame(w,S[i]))){S=S.slice(m);break;}
+ }
+ if(!S.length)return{status:'wrong',ratio:0};
+ const allowOf=n=>Math.floor(n/8);
+ const passes=T=>{const l=hifzLcs(T,S);const a=allowOf(T.length);return(T.length-l)<=a&&(S.length-l)<=a;};
+ let ok=passes(E);
+ /* لو كمل الطالب أكثر من المطلوب، نقارنه ببقية الحديث الفعلية */
+ if(!ok&&q.full&&S.length>E.length){
+  const R=hifzWords(q.full);
+  for(let n=Math.max(E.length,S.length-3);n<=Math.min(R.length,S.length+3)&&!ok;n++)ok=passes(R.slice(0,n));
+ }
+ return{status:ok?'right':'wrong',ratio:0};
+}
+function hifzShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hifzBuildQuestion(h){
+ const segs=h.segs;
+ const wc=s=>hifzWords(s).length;
+ const cands=[];
+ for(let k=0;k<segs.length;k++){
+  const rest=segs.slice(k).reduce((n,s)=>n+wc(s),0);
+  if(rest>=3)cands.push(k);
+ }
+ if(!cands.length)cands.push(0);
+ /* نعطي البداية فرصة أكبر عشان يتدرب الطالب على افتتاح الحديث */
+ const pool=cands.includes(0)?[0,...cands]:cands;
+ const k=pool[Math.floor(Math.random()*pool.length)];
+ let exp=[],words=0,i=k;
+ while(i<segs.length&&(words<6||!exp.length)){exp.push(segs[i]);words+=wc(segs[i]);i++;}
+ let before=[],bw=0,j=k-1;
+ while(j>=0&&bw<6){before.unshift(segs[j]);bw+=wc(segs[j]);j--;}
+ const start=k===0;
+ const promptText=start?h.intro:before.join(' ');
+ return{
+  h:h.n,src:h.src,start,
+  promptText,promptPlain:promptText,
+  truncated:!start&&j>=0,
+  expected:exp.join(' '),full:segs.slice(k).join(' '),
+  answer:''
+ };
+}
+function hifzStart(level){
+ const lv=HIFZ_LEVELS.find(l=>l.id===level);if(!lv)return;
+ hifzStopMic();
+ const pool=HIFZ_HADITHS.filter(h=>h.n<=lv.count);
+ hifzState={level:lv,qs:hifzShuffle(pool).map(hifzBuildQuestion),idx:0,submitted:false};
+ renderHifz();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHifz(){
+ const root=hifzEl('hifz-root');if(!root)return;
+ if(!hifzState){hifzRenderLevels(root);return;}
+ if(hifzState.submitted)hifzRenderResult(root);else hifzRenderQuestion(root);
+}
+function hifzRenderLevels(root){
+ root.innerHTML=`
+ <div class="card hifz-intro">
+  <h3><i class="fa-solid fa-book-quran"></i>اختر مستوى الاختبار</h3>
+  <p class="hint">يظهر لك جزء من الحديث بشكل عشوائي، وعليك إكمال الحديث بعده من حفظك. تقدر تكتب الإجابة أو تقولها بصوتك.</p>
+  <div class="hifz-levels">
+   ${HIFZ_LEVELS.map(l=>`
+   <button type="button" class="hifz-level" onclick="hifzStart(${l.id})">
+    <i class="fa-solid ${l.icon}"></i>
+    <strong>${l.label}</strong>
+    <span>من الحديث 1 إلى ${l.count}</span>
+    <small>${l.count} أسئلة</small>
+   </button>`).join('')}
+  </div>
+  <div class="notice" style="margin-top:16px"><i class="fa-solid fa-circle-info"></i> تقدر تسلّم الاختبار في أي وقت، وما يلزم تجاوب على كل الأسئلة. التصحيح يظهر مباشرة بعد التسليم، والتشكيل ما يؤثر على التصحيح.</div>
+ </div>`;
+}
+function hifzAnsweredCount(){return hifzState.qs.filter(q=>hifzWords(q.answer).length).length;}
+function hifzRenderQuestion(root){
+ const s=hifzState,q=s.qs[s.idx],total=s.qs.length;
+ const micOk=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+ const label=q.start?`بداية الحديث رقم ${q.h}`:`من وسط الحديث رقم ${q.h}`;
+ const hint=q.start?'أكمل الحديث بعد هذه المقدمة:':'أكمل الحديث من بعد هذه العبارة مباشرة:';
+ root.innerHTML=`
+ <div class="card">
+  <div class="subhead" style="margin-bottom:12px">
+   <h3 style="margin:0"><i class="fa-solid ${s.level.icon}"></i>${s.level.label}</h3>
+   <span class="pill gold" id="hifz-progress">أجبت على ${hifzAnsweredCount()} من ${total}</span>
+  </div>
+  <div class="hifz-dots" id="hifz-dots">
+   ${s.qs.map((x,i)=>`<button type="button" class="hifz-dot ${i===s.idx?'current':''} ${hifzWords(x.answer).length?'done':''}" onclick="hifzGo(${i})" aria-label="السؤال ${i+1}">${i+1}</button>`).join('')}
+  </div>
+  <div class="hifz-qhead"><span class="pill">السؤال ${s.idx+1} من ${total}</span><span class="pill ${q.start?'green':'gold'}">${label}</span></div>
+  <p class="hifz-hint">${hint}</p>
+  <div class="hifz-prompt">${q.truncated?'… ':''}${hifzEsc(q.promptText)} <span class="hifz-gap">…</span></div>
+  <div class="field" style="margin-top:14px">
+   <label for="hifz-answer">إجابتك</label>
+   <textarea id="hifz-answer" class="hifz-answer" placeholder="اكتب تكملة الحديث هنا أو اضغط زر المايك وتكلم" oninput="hifzInput(this.value)">${hifzEsc(q.answer)}</textarea>
+  </div>
+  <div class="actions hifz-tools">
+   ${micOk?`<button type="button" class="btn outline" id="hifz-mic" onclick="hifzToggleMic()"><i class="fa-solid fa-microphone"></i><span>تحدث بالإجابة</span></button>`:`<span class="muted tiny">التسجيل الصوتي غير مدعوم في هذا المتصفح، اكتب إجابتك بالكيبورد.</span>`}
+   <button type="button" class="btn outline" onclick="hifzClear()"><i class="fa-solid fa-eraser"></i>مسح الإجابة</button>
+  </div>
+  <div class="hifz-nav">
+   <button type="button" class="btn outline" onclick="hifzGo(${s.idx-1})" ${s.idx===0?'disabled':''}><i class="fa-solid fa-arrow-right"></i>السابق</button>
+   <button type="button" class="btn outline" onclick="hifzGo(${s.idx+1})" ${s.idx===total-1?'disabled':''}>التالي<i class="fa-solid fa-arrow-left"></i></button>
+  </div>
+  <hr class="soft-separator">
+  <div class="actions">
+   <button type="button" class="btn gold" onclick="hifzSubmit()"><i class="fa-solid fa-paper-plane"></i>تسليم الاختبار</button>
+   <button type="button" class="btn red" onclick="hifzExit()"><i class="fa-solid fa-xmark"></i>إلغاء والخروج</button>
+  </div>
+ </div>`;
+}
+function hifzInput(v){
+ if(!hifzState||hifzState.submitted)return;
+ hifzState.qs[hifzState.idx].answer=v;
+ hifzRefreshProgress();
+}
+function hifzRefreshProgress(){
+ const p=hifzEl('hifz-progress');if(p)p.textContent=`أجبت على ${hifzAnsweredCount()} من ${hifzState.qs.length}`;
+ const dots=document.querySelectorAll('#hifz-dots .hifz-dot');
+ dots.forEach((d,i)=>d.classList.toggle('done',hifzWords(hifzState.qs[i].answer).length>0));
+}
+function hifzGo(i){
+ if(!hifzState||hifzState.submitted)return;
+ if(i<0||i>=hifzState.qs.length)return;
+ hifzStopMic();hifzState.idx=i;renderHifz();
+}
+function hifzClear(){
+ if(!hifzState||hifzState.submitted)return;
+ hifzStopMic();hifzState.qs[hifzState.idx].answer='';
+ const t=hifzEl('hifz-answer');if(t){t.value='';t.focus();}
+ hifzRefreshProgress();
+}
+/* ===== الصوت ===== */
+function hifzSetMicUI(on){
+ const b=hifzEl('hifz-mic');if(!b)return;
+ b.classList.toggle('listening',on);
+ b.querySelector('span').textContent=on?'جارٍ الاستماع... اضغط للإيقاف':'تحدث بالإجابة';
+}
+function hifzStopMic(){
+ hifzListening=false;
+ if(hifzRec){try{hifzRec.onend=null;hifzRec.onresult=null;hifzRec.onerror=null;hifzRec.stop();}catch{}hifzRec=null;}
+ hifzSetMicUI(false);
+}
+function hifzToggleMic(){
+ if(hifzListening){hifzStopMic();return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){notify('المتصفح لا يدعم التسجيل الصوتي، استخدم Chrome أو اكتب إجابتك.',true);return;}
+ const t=hifzEl('hifz-answer');if(!t)return;
+ hifzMicBase=t.value.trim();
+ const rec=new SR();
+ rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+ rec.onresult=e=>{
+  let txt='';
+  for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript+' ';
+  const full=(hifzMicBase?hifzMicBase+' ':'')+txt.trim();
+  t.value=full;hifzInput(full);
+ };
+ rec.onerror=e=>{
+  if(e.error==='not-allowed'||e.error==='service-not-allowed')notify('لازم تسمح للمتصفح باستخدام المايك.',true);
+  else if(e.error==='no-speech')notify('ما سمعت صوت، حاول مرة ثانية.',true);
+  else if(e.error!=='aborted')notify('تعذر التسجيل الصوتي، جرّب مرة ثانية أو اكتب إجابتك.',true);
+  hifzStopMic();
+ };
+ rec.onend=()=>{hifzListening=false;hifzRec=null;hifzSetMicUI(false);};
+ try{rec.start();hifzRec=rec;hifzListening=true;hifzSetMicUI(true);}
+ catch{notify('تعذر تشغيل المايك.',true);hifzStopMic();}
+}
+/* ===== التسليم والتصحيح ===== */
+function hifzSubmit(){
+ if(!hifzState||hifzState.submitted)return;
+ const answered=hifzAnsweredCount(),total=hifzState.qs.length,left=total-answered;
+ const msg=left>0?`باقي ${left} سؤال بدون إجابة وراح تُحسب خطأ.\nهل تريد تسليم الاختبار الآن؟`:'هل تريد تسليم الاختبار الآن؟';
+ if(!confirm(msg))return;
+ hifzStopMic();
+ hifzState.qs.forEach(q=>{q.result=hifzGrade(q);});
+ hifzState.submitted=true;
+ renderHifz();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function hifzExit(){
+ if(!hifzState)return;
+ if(!hifzState.submitted&&hifzAnsweredCount()>0&&!confirm('راح تفقد إجاباتك ولن يتم تصحيحها. هل تريد الخروج؟'))return;
+ hifzStopMic();hifzState=null;renderHifz();
+}
+function hifzRetry(){if(hifzState)hifzStart(hifzState.level.id);}
+function hifzRenderResult(root){
+ const s=hifzState,total=s.qs.length;
+ const right=s.qs.filter(q=>q.result.status==='right').length;
+ const empty=s.qs.filter(q=>q.result.status==='empty').length;
+ const answered=total-empty,wrong=answered-right;
+ const pct=Math.round(right/total*100);
+ const cls=pct>=80?'green':pct>=50?'gold':'red';
+ const order=[...s.qs].sort((a,b)=>a.h-b.h);
+ root.innerHTML=`
+ <div class="card hifz-result-head">
+  <h3><i class="fa-solid fa-square-poll-vertical"></i>نتيجة ${s.level.label}</h3>
+  <div class="hifz-score ${cls}"><strong>${right}</strong><span>من ${total}</span><em>${pct}%</em></div>
+  <div class="hifz-summary">
+   <span class="pill green"><i class="fa-solid fa-check"></i> صحيحة: ${right}</span>
+   <span class="pill red"><i class="fa-solid fa-xmark"></i> خاطئة: ${wrong}</span>
+   <span class="pill"><i class="fa-regular fa-circle"></i> بدون إجابة: ${empty}</span>
+  </div>
+  <div class="actions" style="margin-top:16px">
+   <button type="button" class="btn gold" onclick="hifzRetry()"><i class="fa-solid fa-rotate-right"></i>اختبار جديد في نفس المستوى</button>
+   <button type="button" class="btn outline" onclick="hifzExit()"><i class="fa-solid fa-list"></i>اختيار مستوى آخر</button>
+  </div>
+ </div>
+ ${order.map(q=>{
+  const st=q.result.status;
+  const badge=st==='right'?'<span class="pill green"><i class="fa-solid fa-check"></i> إجابة صحيحة</span>':st==='empty'?'<span class="pill"><i class="fa-regular fa-circle"></i> بدون إجابة</span>':'<span class="pill red"><i class="fa-solid fa-xmark"></i> إجابة خاطئة</span>';
+  return `<div class="card hifz-review ${st}">
+   <div class="subhead"><b>الحديث رقم ${q.h} <small class="muted">(${q.start?'بداية الحديث':'من وسط الحديث'})</small></b>${badge}</div>
+   <div class="hifz-rlabel">السؤال</div>
+   <div class="hifz-rtext">${q.truncated?'… ':''}${hifzEsc(q.promptText)} <span class="hifz-gap">…</span></div>
+   ${st==='empty'?'':`<div class="hifz-rlabel">إجابتك</div><div class="hifz-rtext mine">${hifzEsc(q.answer)}</div>`}
+   <div class="hifz-rlabel">التكملة الصحيحة</div>
+   <div class="hifz-rtext correct">${hifzEsc(q.expected)}</div>
+   <small class="muted">${hifzEsc(q.src)}</small>
+  </div>`;
+ }).join('')}`;
+}
+
 startEmailLinkHandler();
-Object.assign(window,{enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
+Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
 
 </script>
 </body></html>
