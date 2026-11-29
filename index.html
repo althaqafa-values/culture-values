@@ -1026,12 +1026,13 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
  <section id="page-hifz" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-book-quran"></i>اختبار حفظ الأربعين النووية</h2><div id="hifz-root"></div>
 <div id="hifz-admin" class="card editor-only" style="margin-top:18px">
  <div class="subhead"><h3><i class="fa-solid fa-clipboard-list"></i>نتائج الطلاب في اختبار الحفظ</h3><span class="pill gold" id="hifz-admin-count">0 نتيجة</span></div>
- <p class="hint">يظهر للمشرفين اسم الطالب والمستوى والدرجة فقط، ولا تظهر إجابات الطلاب.</p>
+ <p class="hint">يظهر اسم الطالب والمستوى والدرجة، وتقدر تفتح إجابات الطالب بزر «مراجعة» أو تحذف النتيجة بزر «حذف».</p>
  <div class="fields2">
   <div class="field"><label for="hifz-admin-search">بحث باسم الطالب</label><input class="input" id="hifz-admin-search" placeholder="اكتب اسم الطالب" oninput="renderHifzAdmin()"></div>
   <div class="field"><label for="hifz-admin-level">المستوى</label><select class="input" id="hifz-admin-level" onchange="renderHifzAdmin()"><option value="all">كل المستويات</option><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option><option value="3">المستوى الثالث</option></select></div>
  </div>
- <div class="tablebox"><table><thead><tr><th>الطالب</th><th>المستوى</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr></thead><tbody id="hifz-admin-body"></tbody></table></div>
+ <div class="actions" style="margin-bottom:10px"><button type="button" class="btn red sm" onclick="hifzDeleteShown()"><i class="fa-solid fa-trash"></i>حذف النتائج المعروضة</button></div>
+ <div class="tablebox"><table><thead><tr><th>الطالب</th><th>المستوى</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="hifz-admin-body"></tbody></table></div>
 </div></section>
  <section id="page-announcements" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-bullhorn"></i>لوحة الإعلانات</h2><div class="card editor-only"><h3>نشر إعلان جديد</h3><div class="field"><label>عنوان الإعلان</label><input class="input" id="announce-title" maxlength="120"></div><div class="field"><label>التفاصيل</label><textarea id="announce-body" maxlength="2000"></textarea></div><div class="field"><label>تاريخ ووقت انتهاء الإعلان</label><input id="announce-expires" type="datetime-local" class="input" required><small class="muted">سيختفي الإعلان تلقائيًا من شريط الإعلانات وقائمة الطلاب بعد انتهاء الوقت. الإعلانات القديمة بلا تاريخ انتهاء ستظل معروضة حتى تُحذف.</small></div><button class="btn" onclick="postAnnouncement()">نشر الإعلان</button></div><div id="announcements-list" style="margin-top:14px"></div></section>
  <section id="page-notifications" class="page hidden">
@@ -3098,20 +3099,75 @@ async function hifzSaveResult(){
  const s=hifzState;if(!s||s.saved||!me||!auth.currentUser)return;
  s.saved=true;
  const total=s.qs.length,score=s.qs.filter(q=>q.result.status==='right').length;
+ const review=[...s.qs].sort((a,b)=>a.h-b.h).map(q=>({h:q.h,start:!!q.start,prompt:String(q.promptText||'').slice(0,700),answer:String(q.answer||'').slice(0,1500),expected:String(q.expected||'').slice(0,700),status:q.result.status}));
  try{
-  await setDoc(doc(collection(db,'hifzResults')),{uid:auth.currentUser.uid,name:String(me.fullname||'').slice(0,80),level:s.level.id,levelLabel:s.level.label,score,total,percent:Math.round(score/total*100),createdAt:serverTimestamp()});
+  await setDoc(doc(collection(db,'hifzResults')),{uid:auth.currentUser.uid,name:String(me.fullname||'').slice(0,80),level:s.level.id,levelLabel:s.level.label,score,total,percent:Math.round(score/total*100),review,createdAt:serverTimestamp()});
  }catch(e){s.saved=false;notify('تعذر حفظ نتيجتك للمشرف: '+errorText(e),true);}
+}
+let hifzOpenReview=new Set();
+let hifzShownIds=[];
+function hifzFilteredResults(){
+ const q=(hifzEl('hifz-admin-search')?.value||'').trim();
+ const lv=hifzEl('hifz-admin-level')?.value||'all';
+ return hifzResults.filter(r=>(lv==='all'||String(r.level)===lv)&&(!q||String(r.name||'').includes(q)));
+}
+function hifzReviewHtml(r){
+ const items=Array.isArray(r.review)?r.review:[];
+ if(!items.length)return '<div class="muted">لا توجد إجابات محفوظة لهذه النتيجة (نتيجة قديمة).</div>';
+ return items.map(it=>{
+  const st=it.status;
+  const badge=st==='right'?'<span class="pill green"><i class="fa-solid fa-check"></i> صحيحة</span>':st==='empty'?'<span class="pill"><i class="fa-regular fa-circle"></i> بدون إجابة</span>':'<span class="pill red"><i class="fa-solid fa-xmark"></i> خاطئة</span>';
+  return `<div class="card hifz-review ${safe(st)}" style="margin:8px 0">
+   <div class="subhead"><b>الحديث رقم ${Number(it.h)||''} <small class="muted">(${it.start?'بداية الحديث':'من وسط الحديث'})</small></b>${badge}</div>
+   <div class="hifz-rlabel">السؤال</div><div class="hifz-rtext">${safe(it.prompt)} <span class="hifz-gap">…</span></div>
+   <div class="hifz-rlabel">إجابة الطالب</div><div class="hifz-rtext mine">${st==='empty'?'<span class="muted">لم يجب</span>':safe(it.answer)}</div>
+   <div class="hifz-rlabel">التكملة الصحيحة</div><div class="hifz-rtext correct">${safe(it.expected)}</div>
+  </div>`;
+ }).join('');
 }
 function renderHifzAdmin(){
  const body=hifzEl('hifz-admin-body');if(!body||!editor())return;
- const q=(hifzEl('hifz-admin-search')?.value||'').trim();
- const lv=hifzEl('hifz-admin-level')?.value||'all';
- const rows=hifzResults.filter(r=>(lv==='all'||String(r.level)===lv)&&(!q||String(r.name||'').includes(q)));
+ const rows=hifzFilteredResults();
+ hifzShownIds=rows.map(r=>r.id);
  const cnt=hifzEl('hifz-admin-count');if(cnt)cnt.textContent=rows.length+' نتيجة';
  body.innerHTML=rows.length?rows.map(r=>{
   const pct=Number(r.percent)||0,cls=pct>=80?'green':pct>=50?'gold':'red';
-  return `<tr><td><b>${safe(r.name)}</b></td><td>${safe(r.levelLabel)}</td><td><span class="pill ${cls}">${Number(r.score)||0} من ${Number(r.total)||0}</span></td><td>${pct}%</td><td>${fmt(r.createdAt)}</td></tr>`;
- }).join(''):'<tr><td colspan="5" class="muted" style="text-align:center">لا توجد نتائج بعد</td></tr>';
+  const open=hifzOpenReview.has(r.id);
+  return `<tr><td><b>${safe(r.name)}</b></td><td>${safe(r.levelLabel)}</td><td><span class="pill ${cls}">${Number(r.score)||0} من ${Number(r.total)||0}</span></td><td>${pct}%</td><td>${fmt(r.createdAt)}</td>
+  <td style="white-space:nowrap"><button type="button" class="btn sm outline" onclick="hifzToggleReview('${safe(r.id)}')"><i class="fa-solid fa-eye"></i> ${open?'إخفاء':'مراجعة'}</button> <button type="button" class="btn sm red" onclick="hifzDeleteResult('${safe(r.id)}')"><i class="fa-solid fa-trash"></i> حذف</button></td></tr>`
+  +(open?`<tr><td colspan="6">${hifzReviewHtml(r)}</td></tr>`:'');
+ }).join(''):'<tr><td colspan="6" class="muted" style="text-align:center">لا توجد نتائج بعد</td></tr>';
+}
+function hifzToggleReview(id){
+ if(hifzOpenReview.has(id))hifzOpenReview.delete(id);else hifzOpenReview.add(id);
+ renderHifzAdmin();
+}
+async function hifzDeleteResult(id){
+ if(!editor())return;
+ const r=hifzResults.find(x=>x.id===id);if(!r)return;
+ if(!confirm(`حذف نتيجة ${r.name} (${r.levelLabel}: ${r.score} من ${r.total})؟\nلا يمكن التراجع.`))return;
+ try{
+  await deleteDoc(doc(db,'hifzResults',id));
+  hifzOpenReview.delete(id);
+  notify('تم حذف النتيجة');
+  try{await logAdmin('حذف نتيجة اختبار حفظ',`${r.name} - ${r.levelLabel}`);}catch{}
+ }catch(e){notify(errorText(e),true);}
+}
+async function hifzDeleteShown(){
+ if(!editor())return;
+ const ids=[...hifzShownIds];
+ if(!ids.length)return notify('لا توجد نتائج لحذفها',true);
+ if(!confirm(`سيتم حذف ${ids.length} نتيجة معروضة حاليًا.\nلا يمكن التراجع. هل أنت متأكد؟`))return;
+ try{
+  for(let i=0;i<ids.length;i+=400){
+   const batch=writeBatch(db);
+   ids.slice(i,i+400).forEach(id=>batch.delete(doc(db,'hifzResults',id)));
+   await batch.commit();
+  }
+  ids.forEach(id=>hifzOpenReview.delete(id));
+  notify(`تم حذف ${ids.length} نتيجة`);
+  try{await logAdmin('حذف نتائج اختبار الحفظ',`${ids.length} نتيجة`);}catch{}
+ }catch(e){notify(errorText(e),true);}
 }
 function hifzExit(){
  if(!hifzState)return;
@@ -3157,7 +3213,7 @@ function hifzRenderResult(root){
 }
 
 startEmailLinkHandler();
-Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,renderHifzAdmin,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
+Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,renderHifzAdmin,hifzToggleReview,hifzDeleteResult,hifzDeleteShown,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
 
 </script>
 </body></html>
