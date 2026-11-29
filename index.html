@@ -1023,7 +1023,16 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
    <div id="question-submissions-list" style="margin-top:12px"></div>
   </div>
  </section>
- <section id="page-hifz" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-book-quran"></i>اختبار حفظ الأربعين النووية</h2><div id="hifz-root"></div></section>
+ <section id="page-hifz" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-book-quran"></i>اختبار حفظ الأربعين النووية</h2><div id="hifz-root"></div>
+<div id="hifz-admin" class="card editor-only" style="margin-top:18px">
+ <div class="subhead"><h3><i class="fa-solid fa-clipboard-list"></i>نتائج الطلاب في اختبار الحفظ</h3><span class="pill gold" id="hifz-admin-count">0 نتيجة</span></div>
+ <p class="hint">يظهر للمشرفين اسم الطالب والمستوى والدرجة فقط، ولا تظهر إجابات الطلاب.</p>
+ <div class="fields2">
+  <div class="field"><label for="hifz-admin-search">بحث باسم الطالب</label><input class="input" id="hifz-admin-search" placeholder="اكتب اسم الطالب" oninput="renderHifzAdmin()"></div>
+  <div class="field"><label for="hifz-admin-level">المستوى</label><select class="input" id="hifz-admin-level" onchange="renderHifzAdmin()"><option value="all">كل المستويات</option><option value="1">المستوى الأول</option><option value="2">المستوى الثاني</option><option value="3">المستوى الثالث</option></select></div>
+ </div>
+ <div class="tablebox"><table><thead><tr><th>الطالب</th><th>المستوى</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th></tr></thead><tbody id="hifz-admin-body"></tbody></table></div>
+</div></section>
  <section id="page-announcements" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-bullhorn"></i>لوحة الإعلانات</h2><div class="card editor-only"><h3>نشر إعلان جديد</h3><div class="field"><label>عنوان الإعلان</label><input class="input" id="announce-title" maxlength="120"></div><div class="field"><label>التفاصيل</label><textarea id="announce-body" maxlength="2000"></textarea></div><div class="field"><label>تاريخ ووقت انتهاء الإعلان</label><input id="announce-expires" type="datetime-local" class="input" required><small class="muted">سيختفي الإعلان تلقائيًا من شريط الإعلانات وقائمة الطلاب بعد انتهاء الوقت. الإعلانات القديمة بلا تاريخ انتهاء ستظل معروضة حتى تُحذف.</small></div><button class="btn" onclick="postAnnouncement()">نشر الإعلان</button></div><div id="announcements-list" style="margin-top:14px"></div></section>
  <section id="page-notifications" class="page hidden">
 <h2 class="page-head"><i class="fa-solid fa-bell"></i>إشعاراتي</h2>
@@ -1607,6 +1616,7 @@ function startSubscriptions(){if(subscriptionsReady)return;subscriptionsReady=tr
  subscribe('myQuestionReceipts',query(collection(db,'questionReceipts'),where('uid','==',auth.currentUser.uid)),v=>{myQuestionReceipts=v;rerender();});
  subscribe('myQuestionReopens',query(collection(db,'questionReopens'),where('uid','==',auth.currentUser.uid)),v=>{myQuestionReopens=v;rerender();});
  if(editor())subscribe('allQuestionSubmissions',collection(db,'questionSubmissions'),v=>{allQuestionSubmissions=v;rerender();});
+  if(editor())subscribe('hifzResults',query(collection(db,'hifzResults'),orderBy('createdAt','desc'),limit(500)),v=>{hifzResults=v;renderHifzAdmin();});
  subscribe('users',collection(db,'users'),v=>{users=v;groupUsersLoaded=true;let own=users.find(u=>u.id===auth.currentUser?.uid);if(!own){console.warn('User list not ready; keeping auth session');return;}if(own.active!==true){signOut(auth).catch(()=>{});return;}let previousRole=me?.role;me=own;setUIRole();if(previousRole!==me.role){clearSubscriptions();allQuestionSubmissions=[];startSubscriptions();}rerender();});
  subscribe('groups',collection(db,'groups'),v=>{groups=v;groupDocsLoaded=true;setUIRole();rerender();});
  const unsubVisibility=onSnapshot(doc(db,'platformSettings','pointsVisibility'),snap=>{
@@ -1655,7 +1665,7 @@ $('nav-list').addEventListener('click',event=>{
  showPage(button.dataset.page);
 });
 function rerender(){if(!me)return;renderDashboard();renderPage();renderNotifications(false);updateGroupChoiceUI();}
-function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,hifz:renderHifz,announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
+function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,hifz:()=>{renderHifz();renderHifzAdmin();},announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
 async function handleLogout(){setMobileMenu(false);closeWelcomeScreen();if(me&&getPushTokenInfo())await disableDeviceNotifications();await signOut(auth);}
 authPersistenceReady.then(()=>onAuthStateChanged(auth,async u=>{if(creating||emailLinkOnPage)return;if(!u){closeWelcomeScreen();cvwShownThisPage=false;bootId++;clearSubscriptions();me=null;users=[];groups=[];questionFeedState='loading';groupChoiceDismissed=false;groupChoiceSaving=false;$('group-choice-overlay').classList.add('hidden');pointsHidden=false;pointLogs=[];dailyActivities=[];platformQuestions=[];myQuestionReceipts=[];myQuestionReopens=[];allQuestionSubmissions=[];closeQuestionReopenManager();announcedIds.clear();announcementsInitialized=false;closeAnnouncementPopup();$('app-shell').classList.add('hidden');$('auth-wrap').classList.remove('hidden');switchAuth('login');if(new URLSearchParams(location.search).has('attendance'))$('login-attendance-hint').classList.remove('hidden');return;}await activate(u);if(!persistentLoginAvailable&&me)notify('المتصفح لا يسمح بحفظ الدخول دائمًا؛ استخدم الوضع العادي وفعّل تخزين بيانات الموقع.',true);}));
 async function updatePresence(){if(!me)return;try{await updateDoc(doc(db,'users',me.id),{lastSeen:serverTimestamp()});}catch(e){console.warn('presence',e);}}
@@ -2868,7 +2878,9 @@ const HIFZ_HADITHS=[
 
 /* ===== اختبار حفظ الأربعين النووية ===== */
 const HIFZ_LEVELS=[{id:1,count:10,label:'المستوى الأول',icon:'fa-seedling'},{id:2,count:20,label:'المستوى الثاني',icon:'fa-leaf'},{id:3,count:30,label:'المستوى الثالث',icon:'fa-tree'}];
+const HIFZ_Q=10; /* عدد أسئلة كل مستوى */
 let hifzState=null;
+let hifzResults=[];
 let hifzRec=null,hifzListening=false,hifzMicBase='';
 const hifzEl=id=>document.getElementById(id);
 const hifzEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2949,7 +2961,7 @@ function hifzStart(level){
  const lv=HIFZ_LEVELS.find(l=>l.id===level);if(!lv)return;
  hifzStopMic();
  const pool=HIFZ_HADITHS.filter(h=>h.n<=lv.count);
- hifzState={level:lv,qs:hifzShuffle(pool).map(hifzBuildQuestion),idx:0,submitted:false};
+ hifzState={level:lv,qs:hifzShuffle(pool).slice(0,HIFZ_Q).map(hifzBuildQuestion),idx:0,submitted:false,saved:false};
  renderHifz();
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2969,7 +2981,7 @@ function hifzRenderLevels(root){
     <i class="fa-solid ${l.icon}"></i>
     <strong>${l.label}</strong>
     <span>من الحديث 1 إلى ${l.count}</span>
-    <small>${l.count} أسئلة</small>
+    <small>${HIFZ_Q} أسئلة عشوائية</small>
    </button>`).join('')}
   </div>
   <div class="notice" style="margin-top:16px"><i class="fa-solid fa-circle-info"></i> تقدر تسلّم الاختبار في أي وقت، وما يلزم تجاوب على كل الأسئلة. التصحيح يظهر مباشرة بعد التسليم، والتشكيل ما يؤثر على التصحيح.</div>
@@ -3077,8 +3089,29 @@ function hifzSubmit(){
  hifzStopMic();
  hifzState.qs.forEach(q=>{q.result=hifzGrade(q);});
  hifzState.submitted=true;
+ hifzSaveResult();
  renderHifz();
  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* حفظ اسم الطالب والمستوى والدرجة فقط (بدون الإجابات) ليراها المشرف */
+async function hifzSaveResult(){
+ const s=hifzState;if(!s||s.saved||!me||!auth.currentUser)return;
+ s.saved=true;
+ const total=s.qs.length,score=s.qs.filter(q=>q.result.status==='right').length;
+ try{
+  await setDoc(doc(collection(db,'hifzResults')),{uid:auth.currentUser.uid,name:String(me.fullname||'').slice(0,80),level:s.level.id,levelLabel:s.level.label,score,total,percent:Math.round(score/total*100),createdAt:serverTimestamp()});
+ }catch(e){s.saved=false;notify('تعذر حفظ نتيجتك للمشرف: '+errorText(e),true);}
+}
+function renderHifzAdmin(){
+ const body=hifzEl('hifz-admin-body');if(!body||!editor())return;
+ const q=(hifzEl('hifz-admin-search')?.value||'').trim();
+ const lv=hifzEl('hifz-admin-level')?.value||'all';
+ const rows=hifzResults.filter(r=>(lv==='all'||String(r.level)===lv)&&(!q||String(r.name||'').includes(q)));
+ const cnt=hifzEl('hifz-admin-count');if(cnt)cnt.textContent=rows.length+' نتيجة';
+ body.innerHTML=rows.length?rows.map(r=>{
+  const pct=Number(r.percent)||0,cls=pct>=80?'green':pct>=50?'gold':'red';
+  return `<tr><td><b>${safe(r.name)}</b></td><td>${safe(r.levelLabel)}</td><td><span class="pill ${cls}">${Number(r.score)||0} من ${Number(r.total)||0}</span></td><td>${pct}%</td><td>${fmt(r.createdAt)}</td></tr>`;
+ }).join(''):'<tr><td colspan="5" class="muted" style="text-align:center">لا توجد نتائج بعد</td></tr>';
 }
 function hifzExit(){
  if(!hifzState)return;
@@ -3124,7 +3157,7 @@ function hifzRenderResult(root){
 }
 
 startEmailLinkHandler();
-Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
+Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,renderHifzAdmin,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
 
 </script>
 </body></html>
