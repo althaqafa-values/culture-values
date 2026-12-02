@@ -1092,11 +1092,24 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 import {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getMessaging,getToken,deleteToken,onMessage,isSupported} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js';
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,where,orderBy,limit,serverTimestamp,runTransaction,writeBatch,Timestamp,getDocsFromServer} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config={apiKey:'AIzaSyAc9DLDQcH0vPnH3D2wAxgf5M0OLGIbQ5o',authDomain:'omran-b8b08.firebaseapp.com',projectId:'omran-b8b08',storageBucket:'omran-b8b08.firebasestorage.app',messagingSenderId:'268326579896',appId:'1:268326579896:web:bfa564b949d392ea05ce4d',measurementId:'G-VD2XR1VJ0N'};
-const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);const $=id=>document.getElementById(id);
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+
+// إعداد اتصال Supabase (يحتاج رابط المشروع من لوحة Supabase).
+// المفتاح Publishable مخصص للواجهة، لكن صلاحيات البيانات يجب حمايتها بسياسات RLS.
+const SUPABASE_URL='https://hppgykkjefyqcplffztg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_X4bRP-aYFDU3Hxz9ofuYYw_9_OpBdyq';
+let supabaseClient=null;
+if(/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL)){
+  supabaseClient=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+}else{
+  console.warn('Supabase لم يتصل بعد: أضف Project URL في SUPABASE_URL');
+}
+const $=id=>document.getElementById(id);
 // الاحتفاظ بجلسة تسجيل الدخول حتى بعد إغلاق المتصفح وإعادة فتح الموقع من نفس الجهاز.
 let persistentLoginAvailable=true;
 const authPersistenceReady=setPersistence(auth,browserLocalPersistence).catch(async error=>{
