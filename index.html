@@ -697,6 +697,36 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
 .hifz-rtext.mine{background:#40203155;border:1px solid #72304b}
 .hifz-review.right .hifz-rtext.mine{background:#12352655;border-color:#24513b}
 @media(max-width:680px){.hifz-levels{grid-template-columns:1fr}.hifz-nav .btn{min-width:0;flex:1}}
+/* ===== الطلبات الثقافية + اختبار الأربعين النووية ===== */
+.cult-card .cult-desc{white-space:pre-wrap;line-height:1.9;color:#e3def8;margin:4px 0 12px}
+.cult-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;margin-bottom:12px}
+.cult-meta i{margin-left:5px}
+.cult-box{border:1px dashed #4d4478;border-radius:12px;padding:13px;margin-top:12px;background:#0e1328}
+.cult-box h4{margin:0 0 9px;font-size:15px;color:#d8ccff;display:flex;align-items:center;gap:8px}
+.cult-file{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.cult-file input[type=file]{flex:1;min-width:200px;background:#0c1122;border:1px solid #383a5f;border-radius:9px;padding:9px;color:#dcd2ff}
+.nw-switchrow{display:flex;align-items:center;gap:10px}
+.nw-switch{position:relative;display:inline-block;width:56px;height:30px;flex:none}
+.nw-switch input{opacity:0;width:0;height:0;position:absolute}
+.nw-slider{position:absolute;inset:0;background:#3b2740;border:1px solid #7d2c49;border-radius:30px;transition:.2s;cursor:pointer}
+.nw-slider:before{content:'';position:absolute;width:22px;height:22px;top:3px;right:4px;background:#fff;border-radius:50%;transition:.2s}
+.nw-switch input:checked+.nw-slider{background:#0e694e;border-color:#24c987}
+.nw-switch input:checked+.nw-slider:before{transform:translateX(-26px)}
+.nw-timer{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;min-width:86px;text-align:center}
+.nw-answer{font-size:20px;padding:14px;font-family:'Amiri','Traditional Arabic',Tajawal,serif}
+.nw-closed{text-align:center;padding:34px 18px}
+.nw-closed i{font-size:46px;color:var(--gold);display:block;margin-bottom:12px}
+.nw-lockscreen{text-align:center;border-color:#72304b}
+.nw-lockscreen i{font-size:46px;color:var(--red);display:block;margin-bottom:10px}
+.hifz-level.nw-done{opacity:.75;cursor:default;border-color:#24513b}
+.hifz-level.nw-done:hover{transform:none;filter:none;border-color:#24513b}
+.hifz-level.nw-locked{opacity:.8;cursor:default;border-color:#72304b}
+.hifz-level.nw-locked:hover{transform:none;filter:none;border-color:#72304b}
+.nw-chip{display:inline-flex;align-items:center;gap:7px;background:#123526;border:1px solid #24513b;color:#54e5ad;border-radius:999px;padding:5px 6px 5px 12px;margin:3px;font-size:13px}
+.nw-chip button{border:0;background:#0b2219;color:#ff96a7;border-radius:50%;width:22px;height:22px;line-height:22px;padding:0}
+.nw-alert{border-color:#72304b!important;background:linear-gradient(160deg,#2a1522ee,#1a0f1cee)!important}
+.nw-noselect{-webkit-user-select:none;user-select:none}
+
 </style>
 </head>
 <body>
@@ -869,6 +899,8 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
   <button class="nav" data-page="contests"><i class="fa-solid fa-trophy"></i><span>المسابقات</span></button>
   <button class="nav" data-page="questions"><i class="fa-solid fa-circle-question"></i><span>الأسئلة والتقييم</span></button>
   <button class="nav" data-page="hifz"><i class="fa-solid fa-book-quran"></i><span>اختبار الحفظ</span></button>
+  <button class="nav" data-page="cultural"><i class="fa-solid fa-file-pdf"></i><span>الطلبات الثقافية</span></button>
+  <button class="nav" data-page="nawawi"><i class="fa-solid fa-scroll"></i><span>اختبار الأربعين النووية</span></button>
   <button class="nav" data-page="announcements"><i class="fa-solid fa-bullhorn"></i><span>الإعلانات</span></button>
   <button class="nav" data-page="notifications"><i class="fa-solid fa-bell"></i><span>إشعاراتي <span id="unread-num"></span></span></button>
   <button class="nav editor-nav" data-page="attendance-report"><i class="fa-solid fa-clipboard-user"></i><span>سجل الحضور والغياب</span></button>
@@ -1034,6 +1066,63 @@ html[data-theme="white"] .settings-toggle,html[data-theme="white"] .settings-ord
  <div class="actions" style="margin-bottom:10px"><button type="button" class="btn red sm" onclick="hifzDeleteShown()"><i class="fa-solid fa-trash"></i>حذف النتائج المعروضة</button></div>
  <div class="tablebox"><table><thead><tr><th>الطالب</th><th>المستوى</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="hifz-admin-body"></tbody></table></div>
 </div></section>
+<section id="page-cultural" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-file-pdf"></i>الطلبات الثقافية</h2>
+<div class="card editor-only" id="cult-create" style="margin-bottom:16px">
+ <h3><i class="fa-solid fa-circle-plus"></i>نشر طلب ثقافي جديد</h3>
+ <p class="hint">يظهر الطلب وملفه المرفق لكل الطلاب. الطالب يرفع ملفه (PDF) ولا يراه إلا هو والمشرفون والرئيس، وبعد موعد التسليم يتوقف الرفع تلقائيًا.</p>
+ <div class="field"><label for="cult-title">عنوان الطلب</label><input class="input" id="cult-title" maxlength="120" placeholder="مثال: تلخيص كتاب / بحث عن سيرة صحابي"></div>
+ <div class="field"><label for="cult-desc">وصف الطلب (اختياري)</label><textarea class="input" id="cult-desc" rows="3" maxlength="1500" placeholder="تفاصيل ما هو مطلوب من الطلاب"></textarea></div>
+ <div class="fields2">
+  <div class="field"><label for="cult-deadline">آخر موعد للتسليم</label><input class="input" type="datetime-local" id="cult-deadline"></div>
+  <div class="field"><label for="cult-file">ملف الطلب PDF (اختياري، حتى 4 ميجا)</label><input class="input" type="file" id="cult-file" accept="application/pdf,.pdf"></div>
+ </div>
+ <div class="actions"><button type="button" class="btn gold" id="cult-publish" onclick="cultCreate()"><i class="fa-solid fa-paper-plane"></i>نشر الطلب</button></div>
+</div>
+<div id="cult-list"></div>
+</section>
+
+<section id="page-nawawi" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-scroll"></i>اختبار الأربعين النووية</h2>
+<div id="nawawi-admin" class="editor-only">
+ <div class="card" style="margin-bottom:16px">
+  <div class="subhead"><h3><i class="fa-solid fa-sliders"></i>التحكم بالاختبار</h3>
+   <div class="nw-switchrow"><span class="pill red" id="nw-state-label">مغلق</span>
+    <label class="nw-switch" title="فتح / إغلاق الاختبار للطلاب"><input type="checkbox" id="nw-toggle" onchange="nwToggle(this.checked)"><span class="nw-slider"></span></label></div></div>
+  <p class="hint">الزر: أخضر = الاختبار مفتوح للطلاب، أحمر = مغلق ولا يراه الطلاب. الطلاب المحددون بالأسفل يقدرون يدخلون حتى لو كان مغلقًا.</p>
+  <div class="fields2">
+   <div class="field"><label for="nw-duration">مدة الاختبار لكل طالب (بالدقائق)</label><input class="input" type="number" id="nw-duration" min="1" max="180" value="15"></div>
+   <div class="field"><label for="nw-window">يُقفل الاختبار تلقائيًا بعد (دقيقة من فتحه، 0 = لا يُقفل إلا يدويًا)</label><input class="input" type="number" id="nw-window" min="0" max="10080" value="0"></div>
+  </div>
+  <div class="actions"><button type="button" class="btn gold" onclick="nwSaveSettings()"><i class="fa-solid fa-floppy-disk"></i>حفظ الإعدادات</button></div>
+ </div>
+ <div class="card nw-alert hidden" id="nw-locked-card" style="margin-bottom:16px">
+  <div class="subhead"><h3><i class="fa-solid fa-triangle-exclamation"></i>طلاب خرجوا من الاختبار</h3><span class="pill red" id="nw-locked-count">0</span></div>
+  <p class="hint">أُغلق الاختبار عليهم تلقائيًا لأنهم غادروا الصفحة أو التطبيق. تقدر تعيد فتحه للطالب من هنا.</p>
+  <div id="nw-locked-list"></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="subhead"><h3><i class="fa-solid fa-user-check"></i>فتح الاختبار لطلاب محددين (الغائبين)</h3></div>
+  <p class="hint">الطالب المضاف يقدر يبدأ الاختبار حتى لو كان مغلقًا للجميع.</p>
+  <div class="fields2">
+   <div class="field"><label for="nw-grant-search">بحث باسم الطالب</label><input class="input" id="nw-grant-search" placeholder="اكتب جزءًا من الاسم" oninput="nwFillGrant(true)"></div>
+   <div class="field"><label for="nw-grant-select">الطالب</label><select class="input" id="nw-grant-select"></select></div>
+  </div>
+  <div class="actions" style="margin-bottom:10px"><button type="button" class="btn green" onclick="nwGrant()"><i class="fa-solid fa-lock-open"></i>فتح الاختبار له</button></div>
+  <div id="nw-access-list"></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="subhead"><h3><i class="fa-solid fa-clipboard-list"></i>نتائج الطلاب</h3><span class="pill gold" id="nw-admin-count">0 نتيجة</span></div>
+  <div class="fields3">
+   <div class="field"><label for="nw-admin-search">بحث باسم الطالب</label><input class="input" id="nw-admin-search" placeholder="اسم الطالب" oninput="renderNawawiAdmin()"></div>
+   <div class="field"><label for="nw-admin-level">المستوى</label><select class="input" id="nw-admin-level" onchange="renderNawawiAdmin()"><option value="all">كل المستويات</option><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option></select></div>
+   <div class="field"><label for="nw-admin-status">الحالة</label><select class="input" id="nw-admin-status" onchange="renderNawawiAdmin()"><option value="all">كل الحالات</option><option value="submitted">أنهى الاختبار</option><option value="expired">انتهى الوقت</option><option value="locked">خرج من التطبيق</option><option value="started">قيد الاختبار</option></select></div>
+  </div>
+  <div class="actions" style="margin-bottom:10px"><button type="button" class="btn red sm" onclick="nwDeleteShown()"><i class="fa-solid fa-trash"></i>حذف النتائج المعروضة</button></div>
+  <div class="tablebox"><table><thead><tr><th>الطالب</th><th>المستوى</th><th>الحالة</th><th>الدرجة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody id="nw-admin-body"></tbody></table></div>
+ </div>
+</div>
+<div id="nawawi-root"></div>
+</section>
+
  <section id="page-announcements" class="page hidden"><h2 class="page-head"><i class="fa-solid fa-bullhorn"></i>لوحة الإعلانات</h2><div class="card editor-only"><h3>نشر إعلان جديد</h3><div class="field"><label>عنوان الإعلان</label><input class="input" id="announce-title" maxlength="120"></div><div class="field"><label>التفاصيل</label><textarea id="announce-body" maxlength="2000"></textarea></div><div class="field"><label>تاريخ ووقت انتهاء الإعلان</label><input id="announce-expires" type="datetime-local" class="input" required><small class="muted">سيختفي الإعلان تلقائيًا من شريط الإعلانات وقائمة الطلاب بعد انتهاء الوقت. الإعلانات القديمة بلا تاريخ انتهاء ستظل معروضة حتى تُحذف.</small></div><button class="btn" onclick="postAnnouncement()">نشر الإعلان</button></div><div id="announcements-list" style="margin-top:14px"></div></section>
  <section id="page-notifications" class="page hidden">
 <h2 class="page-head"><i class="fa-solid fa-bell"></i>إشعاراتي</h2>
@@ -1164,7 +1253,7 @@ function notify(msg,err=false){let el=$('toast');el.textContent=msg;el.style.bor
 
 // إعدادات واجهة الموقع — بيانات عامة آمنة (لا تحتوي على معلومات طلاب).
 const DEFAULT_SITE_SETTINGS={siteName:'الثقافة والقيم',siteDescription:'منصة تعزز القيم وتنمّي الثقافة وتجمعنا على الخير',logoUrl:'',defaultTheme:'black',hiddenSections:[],navOrder:[]};
-const VISIBLE_SECTIONS=['members','groups','attendance','speeches','daily-activities','contests','questions','hifz','announcements','statistics'];
+const VISIBLE_SECTIONS=['members','groups','attendance','speeches','daily-activities','contests','questions','hifz','cultural','nawawi','announcements','statistics'];
 const THEME_OPTIONS=['black','white','blue','purple','green','red','pink','gold','cyan','gray'];
 let siteSettings={...DEFAULT_SITE_SETTINGS};
 let settingsDraftOrder=[],settingsDraftHidden=new Set(),settingsEditorDirty=false;
@@ -1609,7 +1698,7 @@ $('cvw-enter').addEventListener('click',closeWelcomeScreen);
 $('cvw-overlay').addEventListener('click',event=>{if(event.target===event.currentTarget)closeWelcomeScreen();});
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('cvw-overlay').classList.contains('hidden'))closeWelcomeScreen();});
 
-function clearSubscriptions(){for(const fn of unsubscribe){try{fn();}catch{}}unsubscribe=[];subscriptionsReady=false;groupUsersLoaded=false;groupDocsLoaded=false;}
+function clearSubscriptions(){for(const fn of unsubscribe){try{fn();}catch{}}unsubscribe=[];try{nawawiCulturalReset();}catch{}subscriptionsReady=false;groupUsersLoaded=false;groupDocsLoaded=false;}
 async function activate(user){const gen=++bootId;clearSubscriptions();groupChoiceDismissed=false;groupChoiceSaving=false;try{const snap=await getDoc(doc(db,'users',user.uid));if(gen!==bootId||auth.currentUser?.uid!==user.uid)return;if(!snap.exists()){if(user.emailVerified){showProfileCompletion();return;}notify('ملف حسابك غير مكتمل؛ راجع إدارة الموقع.',true);await signOut(auth);return;}if(snap.data().active!==true){notify('حسابك معطل.',true);await signOut(auth);return;}me={id:snap.id,...snap.data()};$('auth-wrap').classList.add('hidden');$('app-shell').classList.remove('hidden');setUIRole();showPage('dashboard');loadPushPreferences();const openedPage=new URLSearchParams(location.search).get('open');if(['notifications','questions','announcements','daily-activities','contests'].includes(openedPage))showPage(openedPage);showWelcomeScreen();refreshDevicePushToken();announcedIds=new Set();announcementsInitialized=false;closeAnnouncementPopup();startSubscriptions();const queryParams=new URLSearchParams(location.search);if(queryParams.get('attendance')&&queryParams.get('key')){scanned={id:queryParams.get('attendance'),token:queryParams.get('key')};showPage('attendance');loadScannedAttendance();}updatePresence();}catch(e){notify(errorText(e),true);}}
 function subscribe(name,q,callback){
  const stop=onSnapshot(q,s=>{
@@ -1631,6 +1720,7 @@ function startSubscriptions(){if(subscriptionsReady)return;subscriptionsReady=tr
  subscribe('myQuestionReopens',query(collection(db,'questionReopens'),where('uid','==',auth.currentUser.uid)),v=>{myQuestionReopens=v;rerender();});
  if(editor())subscribe('allQuestionSubmissions',collection(db,'questionSubmissions'),v=>{allQuestionSubmissions=v;rerender();});
   if(editor())subscribe('hifzResults',query(collection(db,'hifzResults'),orderBy('createdAt','desc'),limit(500)),v=>{hifzResults=v;renderHifzAdmin();});
+ nawawiCulturalSubscribe();
  subscribe('users',collection(db,'users'),v=>{users=v;groupUsersLoaded=true;let own=users.find(u=>u.id===auth.currentUser?.uid);if(!own){console.warn('User list not ready; keeping auth session');return;}if(own.active!==true){signOut(auth).catch(()=>{});return;}let previousRole=me?.role;me=own;setUIRole();if(previousRole!==me.role){clearSubscriptions();allQuestionSubmissions=[];startSubscriptions();}rerender();});
  subscribe('groups',collection(db,'groups'),v=>{groups=v;groupDocsLoaded=true;setUIRole();rerender();});
  const unsubVisibility=onSnapshot(doc(db,'platformSettings','pointsVisibility'),snap=>{
@@ -1670,7 +1760,7 @@ $('mobile-menu-toggle').addEventListener('click',()=>setMobileMenu(!$('site-side
 $('mobile-nav-scrim').addEventListener('click',()=>setMobileMenu(false));
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){setMobileMenu(false);closeQuestionReopenManager();}});
 window.addEventListener('resize',()=>{if(window.innerWidth>680)setMobileMenu(false);});
-function showPage(page){if(!me)return;const allowed=['dashboard','members','groups','attendance','speeches','daily-activities','contests','announcements','questions','hifz','notifications','statistics','appearance'];if(editor())allowed.push('points','history','attendance-report');if(owner())allowed.push('backups','activity','site-settings');if(!allowed.includes(page)||(!editor()&&siteSettings.hiddenSections.includes(page)))page='dashboard';currentPage=page;setMobileMenu(false);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+page));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='notifications')markRead();renderPage();window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(page){if(!me)return;if(page!=='nawawi'&&typeof nwRunning==='function'&&nwRunning())nwLeft('انتقل إلى قسم آخر داخل الموقع');const allowed=['dashboard','members','groups','attendance','speeches','daily-activities','contests','announcements','questions','hifz','cultural','nawawi','notifications','statistics','appearance'];if(editor())allowed.push('points','history','attendance-report');if(owner())allowed.push('backups','activity','site-settings');if(!allowed.includes(page)||(!editor()&&siteSettings.hiddenSections.includes(page)))page='dashboard';currentPage=page;setMobileMenu(false);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+page));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='notifications')markRead();renderPage();window.scrollTo({top:0,behavior:'smooth'});}
 // ربط عناصر القائمة الجانبية بالنقر، بما فيها النصوص والأيقونات
 $('nav-list').addEventListener('click',event=>{
  const button=event.target.closest('button.nav[data-page]');
@@ -1679,7 +1769,7 @@ $('nav-list').addEventListener('click',event=>{
  showPage(button.dataset.page);
 });
 function rerender(){if(!me)return;renderDashboard();renderPage();renderNotifications(false);updateGroupChoiceUI();}
-function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,hifz:()=>{renderHifz();renderHifzAdmin();},announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
+function renderPage(){if(!me)return;const f={members:renderMembers,groups:renderGroups,points:fillCalcMembers,attendance:renderAttendance,speeches:renderSpeeches,'daily-activities':renderDailyActivities,appearance:renderAppearance,contests:renderContests,questions:renderQuestions,hifz:()=>{renderHifz();renderHifzAdmin();},cultural:()=>renderCultural(),nawawi:renderNawawi,announcements:renderAnnouncements,notifications:()=>{loadPushPreferences();renderNotifications(true);},'attendance-report':renderAttendanceReport,history:renderHistory,activity:renderAdminActivity,statistics:renderStats,backups:()=>{},'site-settings':()=>{if(owner()&&!settingsEditorDirty)resetSiteSettingsForm();}};if(f[currentPage])f[currentPage]();}
 async function handleLogout(){setMobileMenu(false);closeWelcomeScreen();if(me&&getPushTokenInfo())await disableDeviceNotifications();await signOut(auth);}
 authPersistenceReady.then(()=>onAuthStateChanged(auth,async u=>{if(creating||emailLinkOnPage)return;if(!u){closeWelcomeScreen();cvwShownThisPage=false;bootId++;clearSubscriptions();me=null;users=[];groups=[];questionFeedState='loading';groupChoiceDismissed=false;groupChoiceSaving=false;$('group-choice-overlay').classList.add('hidden');pointsHidden=false;pointLogs=[];dailyActivities=[];platformQuestions=[];myQuestionReceipts=[];myQuestionReopens=[];allQuestionSubmissions=[];closeQuestionReopenManager();announcedIds.clear();announcementsInitialized=false;closeAnnouncementPopup();$('app-shell').classList.add('hidden');$('auth-wrap').classList.remove('hidden');switchAuth('login');if(new URLSearchParams(location.search).has('attendance'))$('login-attendance-hint').classList.remove('hidden');return;}await activate(u);if(!persistentLoginAvailable&&me)notify('المتصفح لا يسمح بحفظ الدخول دائمًا؛ استخدم الوضع العادي وفعّل تخزين بيانات الموقع.',true);}));
 async function updatePresence(){if(!me)return;try{await updateDoc(doc(db,'users',me.id),{lastSeen:serverTimestamp()});}catch(e){console.warn('presence',e);}}
@@ -3226,6 +3316,578 @@ function hifzRenderResult(root){
 }
 
 startEmailLinkHandler();
+/* =====================================================================
+   الطلبات الثقافية (رفع ملفات PDF بموعد تسليم)
+   - ملف الطلب يراه كل الطلاب، وملف تسليم الطالب يراه هو والمشرفون والرئيس فقط.
+   - الملفات تُخزَّن في Firestore على شكل قطع (culturalChunks) فلا تحتاج Firebase Storage.
+   ===================================================================== */
+const CULT_MAX=4*1024*1024,CULT_CHUNK=900000;
+let culturalRequests=[],culturalSubs=[],cultSig='',cultBusy=false;
+const cultEl=id=>document.getElementById(id);
+const cultTs=t=>t&&t.toMillis?t.toMillis():0;
+const cultClosed=r=>{const d=cultTs(r.deadline);return d>0&&Date.now()>d;};
+const cultInputDate=ms=>{const d=new Date(ms);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);};
+const cultErr=e=>e&&e.code?errorText(e):(e&&e.message)||'حدث خطأ غير متوقع';
+const cultSize=n=>n>=1048576?(n/1048576).toFixed(1)+' ميجا':Math.max(1,Math.round(n/1024))+' ك.ب';
+
+function cultReadPdf(file){
+ return new Promise((resolve,reject)=>{
+  if(!file)return reject(new Error('اختر ملف PDF أولًا'));
+  if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf')return reject(new Error('الملف لازم يكون بصيغة PDF'));
+  if(file.size>CULT_MAX)return reject(new Error('حجم الملف أكبر من '+Math.round(CULT_MAX/1048576)+' ميجا'));
+  if(file.size<100)return reject(new Error('الملف فارغ أو غير صالح'));
+  const r=new FileReader();
+  r.onload=()=>{const b64=String(r.result).split(',')[1]||'';if(!b64.startsWith('JVBER'))return reject(new Error('الملف ليس PDF صالحًا'));resolve(b64);};
+  r.onerror=()=>reject(new Error('تعذر قراءة الملف'));
+  r.readAsDataURL(file);
+ });
+}
+async function cultSaveChunks(key,b64,meta){
+ const n=Math.ceil(b64.length/CULT_CHUNK);
+ for(let s=0;s<n;s+=3){
+  const batch=writeBatch(db);
+  for(let i=s;i<Math.min(n,s+3);i++)batch.set(doc(db,'culturalChunks',key+'_'+i),{key,i,data:b64.slice(i*CULT_CHUNK,(i+1)*CULT_CHUNK),...meta,createdAt:serverTimestamp()});
+  await batch.commit();
+ }
+ return n;
+}
+async function cultDownload(key,chunks,name){
+ try{
+  notify('جار تجهيز الملف...');
+  const n=Number(chunks)||0;if(!n)throw new Error('لا يوجد ملف');
+  const snaps=await Promise.all(Array.from({length:n},(_,i)=>getDoc(doc(db,'culturalChunks',key+'_'+i))));
+  if(snaps.some(s=>!s.exists()))throw new Error('الملف غير مكتمل، أعد رفعه');
+  const bin=atob(snaps.map(s=>s.data().data).join(''));
+  const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.download=(name||'file.pdf');a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),90000);
+  notify('تم تجهيز الملف');
+ }catch(e){notify(cultErr(e),true);}
+}
+function cultDownloadAtt(id){const r=culturalRequests.find(x=>x.id===id);if(r)cultDownload('att_'+id,r.chunks,r.fileName);}
+function cultDownloadSub(id){const s=culturalSubs.find(x=>x.id===id);if(s&&(editor()||s.uid===me?.id))cultDownload('sub_'+s.requestId+'_'+s.uid,s.chunks,s.fileName);}
+
+async function cultCreate(){
+ if(!editor()||cultBusy)return;
+ const title=cultEl('cult-title').value.trim(),desc=cultEl('cult-desc').value.trim(),dl=new Date(cultEl('cult-deadline').value),file=cultEl('cult-file').files[0];
+ if(!title)return notify('اكتب عنوان الطلب',true);
+ if(isNaN(dl.getTime())||dl.getTime()<=Date.now())return notify('حدد موعد تسليم في المستقبل',true);
+ const btn=cultEl('cult-publish');cultBusy=true;btn.disabled=true;
+ try{
+  const ref=doc(collection(db,'culturalRequests'));let chunks=0,fileName='',size=0;
+  if(file){
+   btn.textContent='جار رفع الملف...';
+   const b64=await cultReadPdf(file);
+   chunks=await cultSaveChunks('att_'+ref.id,b64,{kind:'attachment',uid:me.id,requestId:ref.id});
+   fileName=file.name.slice(0,120);size=file.size;
+  }
+  await setDoc(ref,{title:title.slice(0,120),description:desc.slice(0,1500),deadline:Timestamp.fromDate(dl),fileName,size,chunks,createdBy:me.id,author:me.fullname,createdAt:serverTimestamp()});
+  cultEl('cult-title').value='';cultEl('cult-desc').value='';cultEl('cult-deadline').value='';cultEl('cult-file').value='';
+  await logAdmin('نشر طلب ثقافي',title);notify('تم نشر الطلب الثقافي');
+ }catch(e){notify(cultErr(e),true);}
+ finally{cultBusy=false;btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane"></i>نشر الطلب';}
+}
+async function cultSubmit(requestId){
+ if(!me||editor()||cultBusy)return;
+ const r=culturalRequests.find(x=>x.id===requestId);if(!r)return;
+ if(cultClosed(r)){renderCultural(true);return notify('انتهى موعد التسليم ولا يمكن الرفع',true);}
+ const input=cultEl('cult-file-'+requestId),file=input&&input.files[0];
+ const btn=cultEl('cult-send-'+requestId);cultBusy=true;if(btn)btn.disabled=true;
+ try{
+  if(btn)btn.textContent='جار الرفع...';
+  const b64=await cultReadPdf(file);
+  const id=requestId+'_'+me.id,old=culturalSubs.find(s=>s.id===id);
+  const n=await cultSaveChunks('sub_'+requestId+'_'+me.id,b64,{kind:'submission',uid:me.id,requestId});
+  await setDoc(doc(db,'culturalSubmissions',id),{requestId,uid:me.id,name:me.fullname,fileName:file.name.slice(0,120),size:file.size,chunks:n,updatedAt:serverTimestamp(),...(old?{}:{createdAt:serverTimestamp()})},{merge:true});
+  if(old&&old.chunks>n){try{const b=writeBatch(db);for(let i=n;i<old.chunks;i++)b.delete(doc(db,'culturalChunks','sub_'+requestId+'_'+me.id+'_'+i));await b.commit();}catch(e){console.warn(e);}}
+  notify('تم رفع ملفك بنجاح');
+ }catch(e){notify(cultErr(e),true);}
+ finally{cultBusy=false;renderCultural(true);}
+}
+async function cultDeleteSub(id){
+ if(!editor())return;const s=culturalSubs.find(x=>x.id===id);if(!s||!confirm('حذف ملف '+s.name+'؟ يقدر الطالب يرفع ملفًا جديدًا إذا لم ينتهِ الموعد.'))return;
+ try{const b=writeBatch(db);for(let i=0;i<s.chunks;i++)b.delete(doc(db,'culturalChunks','sub_'+s.requestId+'_'+s.uid+'_'+i));b.delete(doc(db,'culturalSubmissions',id));await b.commit();await logAdmin('حذف ملف طلب ثقافي',s.name);notify('تم الحذف');}catch(e){notify(cultErr(e),true);}
+}
+async function cultDeleteRequest(id){
+ if(!editor())return;const r=culturalRequests.find(x=>x.id===id);if(!r||!confirm('حذف الطلب «'+r.title+'» وكل الملفات المرتبطة به؟'))return;
+ try{
+  const refs=[];
+  for(let i=0;i<(r.chunks||0);i++)refs.push(doc(db,'culturalChunks','att_'+id+'_'+i));
+  culturalSubs.filter(s=>s.requestId===id).forEach(s=>{for(let i=0;i<s.chunks;i++)refs.push(doc(db,'culturalChunks','sub_'+id+'_'+s.uid+'_'+i));refs.push(doc(db,'culturalSubmissions',s.id));});
+  refs.push(doc(db,'culturalRequests',id));
+  for(let i=0;i<refs.length;i+=400){const b=writeBatch(db);refs.slice(i,i+400).forEach(x=>b.delete(x));await b.commit();}
+  await logAdmin('حذف طلب ثقافي',r.title);notify('تم حذف الطلب');
+ }catch(e){notify(cultErr(e),true);}
+}
+async function cultSetDeadline(id){
+ if(!editor())return;const v=new Date(cultEl('cult-dl-'+id).value);
+ if(isNaN(v.getTime()))return notify('حدد موعدًا صحيحًا',true);
+ try{await updateDoc(doc(db,'culturalRequests',id),{deadline:Timestamp.fromDate(v)});await logAdmin('تعديل موعد طلب ثقافي',culturalRequests.find(x=>x.id===id)?.title||id);notify('تم تحديث الموعد');}catch(e){notify(cultErr(e),true);}
+}
+function renderCultural(force){
+ if(currentPage!=='cultural'||!me)return;
+ const root=cultEl('cult-list');if(!root)return;
+ const isEd=editor();
+ const members=isEd?users.filter(u=>u.active===true&&u.role==='member').sort((a,b)=>String(a.fullname).localeCompare(String(b.fullname),'ar')):[];
+ const sig=JSON.stringify([me.id,isEd,culturalRequests.map(r=>[r.id,r.title,r.description,cultTs(r.deadline),cultClosed(r),r.fileName,r.chunks,r.author]),culturalSubs.map(s=>[s.id,s.fileName,cultTs(s.updatedAt),s.chunks,s.name]),members.map(u=>u.id+u.fullname)]);
+ if(!force&&sig===cultSig&&root.childElementCount)return;
+ cultSig=sig;
+ if(!culturalRequests.length){root.innerHTML='<div class="card"><div class="empty">لا توجد طلبات ثقافية حاليًا.</div></div>';return;}
+ root.innerHTML=culturalRequests.map(r=>{
+  const closed=cultClosed(r),id=safe(r.id);
+  let body='';
+  if(isEd){
+   const subs=culturalSubs.filter(s=>s.requestId===r.id).sort((a,b)=>cultTs(b.updatedAt)-cultTs(a.updatedAt));
+   const done=new Set(subs.map(s=>s.uid)),missing=members.filter(u=>!done.has(u.id));
+   body=`<div class="cult-box"><h4><i class="fa-solid fa-inbox"></i>ملفات الطلاب (${subs.length} من ${members.length})</h4>
+    ${subs.length?`<div class="tablebox"><table><thead><tr><th>الطالب</th><th>الملف</th><th>وقت الرفع</th><th>إجراءات</th></tr></thead><tbody>${subs.map(s=>`<tr><td>${safe(s.name)}</td><td>${safe(s.fileName)} <small class="muted">(${cultSize(s.size||0)})</small></td><td>${fmt(s.updatedAt||s.createdAt)}</td><td style="white-space:nowrap"><button type="button" class="btn sm outline" onclick="cultDownloadSub('${safe(s.id)}')"><i class="fa-solid fa-download"></i> تحميل</button> <button type="button" class="btn sm red" onclick="cultDeleteSub('${safe(s.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لم يرفع أحد ملفًا بعد.</div>'}
+    ${missing.length?`<details style="margin-top:10px"><summary class="muted">لم يسلّموا بعد (${missing.length})</summary><div style="margin-top:8px">${missing.map(u=>`<span class="pill">${safe(u.fullname)}</span>`).join(' ')}</div></details>`:''}
+   </div>
+   <div class="cult-box"><h4><i class="fa-solid fa-gear"></i>إدارة الطلب</h4><div class="cult-file"><input class="input" type="datetime-local" id="cult-dl-${id}" value="${cultTs(r.deadline)?cultInputDate(cultTs(r.deadline)):''}" style="flex:1;min-width:210px"><button type="button" class="btn sm outline" onclick="cultSetDeadline('${id}')"><i class="fa-solid fa-clock"></i> تحديث الموعد</button><button type="button" class="btn sm red" onclick="cultDeleteRequest('${id}')"><i class="fa-solid fa-trash"></i> حذف الطلب</button></div></div>`;
+  }else{
+   const mine=culturalSubs.find(s=>s.id===r.id+'_'+me.id);
+   body=`<div class="cult-box"><h4><i class="fa-solid fa-cloud-arrow-up"></i>تسليمك</h4>
+    ${mine?`<div class="notice" style="margin-top:0"><i class="fa-solid fa-circle-check green-text"></i> تم رفع ملفك: <b>${safe(mine.fileName)}</b> <small class="muted">(${fmt(mine.updatedAt||mine.createdAt)})</small><div class="tiny muted" style="margin-top:4px">ملفك لا يراه إلا المشرفون والرئيس.</div></div>
+     <div class="actions" style="margin-bottom:10px"><button type="button" class="btn sm outline" onclick="cultDownloadSub('${safe(mine.id)}')"><i class="fa-solid fa-eye"></i> عرض ملفي</button></div>`:(closed?'<div class="notice" style="border-color:#72304b"><i class="fa-solid fa-circle-xmark red-text"></i> انتهى موعد التسليم ولم يتم رفع ملف.</div>':'')}
+    ${closed?'':`<div class="cult-file"><input type="file" id="cult-file-${id}" accept="application/pdf,.pdf"><button type="button" class="btn gold sm" id="cult-send-${id}" onclick="cultSubmit('${id}')"><i class="fa-solid fa-upload"></i> ${mine?'استبدال الملف':'رفع الملف'}</button></div><div class="tiny muted" style="margin-top:6px">PDF فقط، وحجمه حتى ${Math.round(CULT_MAX/1048576)} ميجا.</div>`}
+   </div>`;
+  }
+  return `<div class="card cult-card" style="margin-bottom:14px">
+   <div class="subhead"><h3><i class="fa-solid fa-file-lines"></i>${safe(r.title)}</h3><span class="pill ${closed?'red':'green'}">${closed?'انتهى موعد التسليم':'مفتوح للتسليم'}</span></div>
+   ${r.description?`<p class="cult-desc">${safe(r.description)}</p>`:''}
+   <div class="cult-meta"><span><i class="fa-solid fa-user-pen"></i>${safe(r.author||'')}</span><span><i class="fa-solid fa-calendar-plus"></i>${fmt(r.createdAt)}</span><span class="${closed?'red-text':'gold-text'}"><i class="fa-solid fa-hourglass-end"></i>آخر موعد: ${fmt(r.deadline)}</span></div>
+   ${r.chunks?`<div class="actions"><button type="button" class="btn outline sm" onclick="cultDownloadAtt('${id}')"><i class="fa-solid fa-file-pdf"></i> تحميل ملف الطلب — ${safe(r.fileName||'ملف')}</button></div>`:''}
+   ${body}
+  </div>`;
+ }).join('');
+}
+setInterval(()=>{if(currentPage==='cultural')renderCultural();},30000);
+
+/* =====================================================================
+   اختبار الأربعين النووية
+   - 3 مستويات: الأول (1–10) والثاني (1–20) والثالث (1–30)، وفي كل مستوى 10 أسئلة.
+   - أنواع الأسئلة: راوي الحديث / من أخرجه / رقم الحديث.
+   - تصحيح متسامح: بدون تشكيل، ويقبل الأخطاء الإملائية البسيطة.
+   - فتح/إغلاق، مدة، قفل عند الخروج من التطبيق، وفتح لطلاب محددين.
+   ===================================================================== */
+const NW_Q=10;
+const NW_LEVELS=[{id:1,count:10,label:'المستوى الأول',icon:'fa-seedling',range:'الأحاديث 1–10'},{id:2,count:20,label:'المستوى الثاني',icon:'fa-leaf',range:'الأحاديث 1–20'},{id:3,count:30,label:'المستوى الثالث',icon:'fa-tree',range:'الأحاديث 1–30'}];
+const NW_ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+const NW_UMAR=['عمر بن الخطاب','عمر','أبو حفص','أبو حفص عمر بن الخطاب','أمير المؤمنين عمر بن الخطاب','أمير المؤمنين عمر','عمر الفاروق'];
+const NW_IBNUMAR=['عبد الله بن عمر','ابن عمر','عبد الله بن عمر بن الخطاب','أبو عبد الرحمن عبد الله بن عمر','أبو عبد الرحمن عبد الله بن عمر بن الخطاب'];
+const NW_IBNMASUD=['عبد الله بن مسعود','ابن مسعود','أبو عبد الرحمن عبد الله بن مسعود'];
+const NW_HURAIRA=['أبو هريرة','أبو هريرة الدوسي','هريرة','أبو هريرة عبد الرحمن بن صخر','عبد الرحمن بن صخر'];
+const NW_B=['بخاري','مسلم'],NW_BN='البخاري ومسلم';
+const NW_META={
+1:{show:'عمر بن الخطاب',nar:[NW_UMAR],rep:NW_B,repShow:NW_BN},
+2:{show:'عمر بن الخطاب',nar:[NW_UMAR],rep:['مسلم'],repShow:'مسلم'},
+3:{show:'عبد الله بن عمر',nar:[NW_IBNUMAR],rep:NW_B,repShow:NW_BN},
+4:{show:'عبد الله بن مسعود',nar:[NW_IBNMASUD],rep:NW_B,repShow:NW_BN},
+5:{show:'عائشة أم المؤمنين',nar:[['عائشة','عائشة أم المؤمنين','أم المؤمنين عائشة','أم المؤمنين','أم عبد الله عائشة','عائشة بنت أبي بكر']],rep:NW_B,repShow:NW_BN},
+6:{show:'النعمان بن بشير',nar:[['النعمان بن بشير','نعمان بن بشير','النعمان','أبو عبد الله النعمان بن بشير']],rep:NW_B,repShow:NW_BN},
+7:{show:'تميم الداري',nar:[['تميم الداري','تميم بن أوس الداري','تميم بن أوس','تميم','الداري','أبو رقية تميم الداري','أبو رقية تميم بن أوس الداري','أبو رقية']],rep:['مسلم'],repShow:'مسلم'},
+8:{show:'عبد الله بن عمر',nar:[NW_IBNUMAR],rep:NW_B,repShow:NW_BN},
+9:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:NW_B,repShow:NW_BN},
+10:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:['مسلم'],repShow:'مسلم'},
+11:{show:'الحسن بن علي',nar:[['الحسن بن علي','حسن بن علي','الحسن بن علي بن أبي طالب','الحسن','أبو محمد الحسن بن علي','سبط رسول الله']],rep:['ترمذي','نسايي'],repShow:'الترمذي والنسائي'},
+12:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:['ترمذي'],repShow:'الترمذي (وغيره)'},
+13:{show:'أنس بن مالك',nar:[['أنس بن مالك','أنس','أبو حمزة أنس بن مالك','أبو حمزة']],rep:NW_B,repShow:NW_BN},
+14:{show:'عبد الله بن مسعود',nar:[NW_IBNMASUD],rep:NW_B,repShow:NW_BN},
+15:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:NW_B,repShow:NW_BN},
+16:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:['بخاري'],repShow:'البخاري'},
+17:{show:'شداد بن أوس',nar:[['شداد بن أوس','شداد','أبو يعلى شداد بن أوس','أبو يعلى']],rep:['مسلم'],repShow:'مسلم'},
+18:{show:'أبو ذر ومعاذ بن جبل',note:'ويكفي ذكر أحدهما',nar:[['أبو ذر','جندب بن جنادة','أبو ذر جندب بن جنادة','أبو ذر الغفاري'],['معاذ بن جبل','معاذ','أبو عبد الرحمن معاذ بن جبل']],rep:['ترمذي'],repShow:'الترمذي'},
+19:{show:'عبد الله بن عباس',nar:[['عبد الله بن عباس','ابن عباس','عباس']],rep:['ترمذي'],repShow:'الترمذي'},
+20:{show:'أبو مسعود البدري (عقبة بن عمرو)',nar:[['أبو مسعود البدري','أبو مسعود الأنصاري','أبو مسعود','أبو مسعود عقبة بن عمرو','عقبة بن عمرو','عقبة','عقبة بن عمرو الأنصاري البدري','ابن مسعود عقبة بن عمرو']],rep:['بخاري'],repShow:'البخاري'},
+21:{show:'سفيان بن عبد الله',nar:[['سفيان بن عبد الله','سفيان','سفيان بن عبد الله الثقفي','أبو عمرة سفيان بن عبد الله','أبو عمرو سفيان بن عبد الله','أبو عمرة','أبو عمرو']],rep:['مسلم'],repShow:'مسلم'},
+22:{show:'جابر بن عبد الله',nar:[['جابر بن عبد الله','جابر','جابر بن عبد الله الأنصاري','جابر الأنصاري','أبو عبد الله جابر بن عبد الله']],rep:['مسلم'],repShow:'مسلم'},
+23:{show:'أبو مالك الأشعري',nar:[['أبو مالك الأشعري','أبو مالك','الحارث بن عاصم','الحارث بن عاصم الأشعري','أبو مالك الحارث بن عاصم الأشعري']],rep:['مسلم'],repShow:'مسلم'},
+24:{show:'أبو ذر الغفاري',nar:[['أبو ذر الغفاري','أبو ذر','جندب بن جنادة','أبو ذر جندب بن جنادة']],rep:['مسلم'],repShow:'مسلم'},
+25:{show:'أبو ذر الغفاري',nar:[['أبو ذر الغفاري','أبو ذر','جندب بن جنادة','أبو ذر جندب بن جنادة']],rep:['مسلم'],repShow:'مسلم'},
+26:{show:'أبو هريرة',nar:[NW_HURAIRA],rep:NW_B,repShow:NW_BN},
+27:{show:'النواس بن سمعان (ووابصة بن معبد)',note:'ويكفي ذكر أحدهما',nar:[['النواس بن سمعان','نواس بن سمعان','النواس','سمعان'],['وابصة بن معبد','وابصة']],rep:['مسلم'],repShow:'مسلم'},
+28:{show:'العرباض بن سارية',nar:[['العرباض بن سارية','عرباض بن سارية','العرباض','أبو نجيح العرباض بن سارية','أبو نجيح']],rep:['داود','ترمذي'],repShow:'أبو داود والترمذي'},
+29:{show:'معاذ بن جبل',nar:[['معاذ بن جبل','معاذ','أبو عبد الرحمن معاذ بن جبل']],rep:['ترمذي'],repShow:'الترمذي'},
+30:{show:'أبو ثعلبة الخشني',nar:[['أبو ثعلبة الخشني','أبو ثعلبة','جرثوم بن ناشب','جرثوم بن ناشر','جرثوم','أبو ثعلبة جرثوم بن ناشب','أبو ثعلبة جرثوم']],rep:['دارقطني'],repShow:'الدارقطني (وغيره)'}
+};
+const NW_REP={'بخاري':['بخاري'],'مسلم':['مسلم'],'ترمذي':['ترمذي'],'نسايي':['نسايي'],'داود':['داود','داوود'],'دارقطني':['دارقطني'],'ماجه':['ماجه'],'احمد':['احمد'],'بيهقي':['بيهقي']};
+const NW_DROP=new Set(['رضي','الله','عنه','عنها','عنهما','عنهم','الصحابي','صحابي','الصحابيه','صحابيه','الراوي','راوي','هو','هي','حديث','الحديث','عن','رواه','هذا','هذه','اسمه','اسم','الامام','امام','سيدنا','صلي','عليه','وسلم','رسول']);
+
+function nwNormText(s){
+ let t=String(s||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\u0621-\u064A0-9\s]/g,' ');
+ t=t.replace(/رضي\s+ا?لله\s+عن(?:ه|ها|هما|هم)?/g,' ').replace(/صلي\s+ا?لله\s+عليه\s+و?سلم/g,' ');
+ t=t.replace(/عبد\s+ا?لله/g,'عبدالله').replace(/عبد\s+ا?لرحمن/g,'عبدالرحمن');
+ return t.replace(/\s+/g,' ').trim();
+}
+function nwMapTok(w){if(w.length>4&&w.startsWith('ال'))w=w.slice(2);if(w==='ابن')return 'بن';if(w==='ابي'||w==='ابا')return 'ابو';return w;}
+function nwBaseToks(s){return nwNormText(s).split(' ').filter(Boolean).map(nwMapTok).filter(w=>!NW_DROP.has(w));}
+const NW_FIRST=new Set();
+Object.values(NW_META).forEach(m=>m.nar.forEach(g=>g.forEach(v=>{const t=nwBaseToks(v);if(t.length)NW_FIRST.add(t[0]);})));
+function nwToks(s){
+ const raw=nwNormText(String(s||'').replace(/[،,;؛+\/&\n]+/g,' و ')).split(' ').filter(Boolean);
+ const out=[];
+ for(const w0 of raw){
+  const w=nwMapTok(w0);
+  if(w==='و'||NW_DROP.has(w))continue;
+  if(w.length>3&&w[0]==='و'){const rest=nwMapTok(w.slice(1));if(NW_FIRST.has(rest)&&!NW_FIRST.has(w)){out.push(rest);continue;}}
+  out.push(w);
+ }
+ return out;
+}
+function nwTokSame(a,b){if(a===b)return true;const m=Math.min(a.length,b.length);if(m<4)return false;const d=hifzLev(a,b);return d<=1||(m>=7&&d<=2);}
+function nwNameSame(a,b){if(a===b)return true;if(Math.min(a.length,b.length)<5)return false;return hifzLev(a,b)<=1;}
+function nwSeqSame(A,B){return A.length===B.length&&A.every((w,i)=>nwTokSame(w,B[i]));}
+function nwMatchNarrator(ans,meta){
+ const groups=meta.nar.map(g=>g.map(v=>nwBaseToks(v)));
+ const toks=nwToks(ans);
+ if(!toks.length||toks.length>14)return false;
+ let best=0;
+ const rec=(i,set)=>{
+  if(i===toks.length){best=Math.max(best,set.size);return;}
+  for(let j=i+1;j<=toks.length;j++){
+   const piece=toks.slice(i,j),g=groups.findIndex(vs=>vs.some(v=>nwSeqSame(piece,v)));
+   if(g>=0){const ns=new Set(set);ns.add(g);rec(j,ns);}
+  }
+ };
+ rec(0,new Set());
+ return best>=(meta.need||1);
+}
+function nwMatchReporter(ans,meta){
+ const req=new Set(meta.rep),got=new Set();
+ const words=nwNormText(ans).split(' ').filter(Boolean).map(nwMapTok);
+ for(const w of words){
+  const cands=[w];if(w.length>3&&w[0]==='و')cands.push(nwMapTok(w.slice(1)));
+  for(const c of cands){
+   if(c==='شيخين'||c==='شيخان'||c==='متفق'){got.add('بخاري');got.add('مسلم');continue;}
+   for(const [k,forms] of Object.entries(NW_REP))if(forms.some(f=>nwNameSame(c,f)))got.add(k);
+  }
+ }
+ return got.size===req.size&&[...req].every(x=>got.has(x));
+}
+function nwOrdCompact(s){
+ return nwNormText(s).split(' ').filter(w=>w&&!['رقم','حديث','الحديث','الحديثه'].includes(w))
+  .map(w=>w.replace(/^وال/,'').replace(/^ال/,'').replace(/^و(?=.{4,})/,'').replace(/ين$/,'ون')).join('');
+}
+const NW_ORDC=[''].concat(NW_ORD.map(nwOrdCompact));
+function nwMatchNumber(ans,n){
+ const d=String(ans).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+ const m=d.match(/\d+/);if(m)return Number(m[0])===n;
+ const c=nwOrdCompact(ans);if(!c)return false;
+ if(c===NW_ORDC[n])return true;
+ const dist=hifzLev(c,NW_ORDC[n]);if(dist>1)return false;
+ for(let k=1;k<=30;k++)if(k!==n&&hifzLev(c,NW_ORDC[k])<=dist)return false;
+ return true;
+}
+function nwGradeQ(q){
+ const a=String(q.answer||'').trim();if(!a)return 'empty';
+ const m=NW_META[q.h];
+ const ok=q.type==='narrator'?nwMatchNarrator(a,m):q.type==='reporter'?nwMatchReporter(a,m):nwMatchNumber(a,q.h);
+ return ok?'right':'wrong';
+}
+function nwSnippet(h){
+ const out=[];let w=0;
+ for(let i=0;i<h.segs.length;i++){out.push(h.segs[i]);w+=hifzWords(h.segs[i]).length;if(w>=14)return{text:out.join(' '),more:i<h.segs.length-1};}
+ return{text:out.join(' '),more:false};
+}
+const NW_TYPES={
+ narrator:{label:'راوي الحديث',title:'من راوي هذا الحديث؟',hint:'اكتب اسم الصحابي الذي روى الحديث. لا يشترط التشكيل، ولا يضر الخطأ الإملائي البسيط.',ph:'اكتب اسم الراوي'},
+ reporter:{label:'من أخرج الحديث',title:'من أخرج هذا الحديث (مَن رواه من أصحاب الكتب)؟',hint:'اكتب اسم الإمام أو الكتاب، مثل: البخاري، مسلم، الترمذي. وإن كان رواه أكثر من واحد فاكتبهم كلهم.',ph:'مثال: البخاري ومسلم'},
+ number:{label:'رقم الحديث',title:'ما رقم هذا الحديث في الأربعين النووية؟',hint:'اكتب الرقم بالأرقام أو بالحروف، مثل: 5 أو الخامس.',ph:'اكتب رقم الحديث'}
+};
+function nwBuild(h){
+ const r=Math.random(),type=r<.55?'narrator':r<.8?'reporter':'number',m=NW_META[h.n],sn=nwSnippet(h);
+ const show=type==='narrator'?m.show+(m.note?' ('+m.note+')':''):type==='reporter'?m.repShow:'الحديث '+NW_ORD[h.n-1]+' ('+h.n+')';
+ return{h:h.n,type,snip:sn.text,more:sn.more,show,answer:'',res:null};
+}
+/* ---------- الحالة ---------- */
+let nawawiSettings={enabled:false,durationMin:15,windowMin:0,openedAt:null};
+let nawawiAccess=[],nawawiAttempts=[],nawawiState=null,nawawiTick=null;
+let nwOpenReview=new Set(),nwShownIds=[],nwSeenLocked=new Set(),nwLockedInit=false,nwOrphanBusy=new Set(),nwGrantSig='';
+const nwEl=id=>document.getElementById(id);
+const nwRunning=()=>!!nawawiState&&!nawawiState.done;
+function nwOpenNow(){
+ if(!nawawiSettings.enabled)return false;
+ const w=Number(nawawiSettings.windowMin)||0,o=cultTs(nawawiSettings.openedAt);
+ if(w>0&&o>0&&Date.now()>o+w*60000)return false;
+ return true;
+}
+const nwMyAccess=()=>!!me&&nawawiAccess.some(a=>a.id===me.id||a.uid===me.id);
+const nwCanStart=()=>nwOpenNow()||nwMyAccess();
+const nwMyAttempt=level=>nawawiAttempts.find(a=>a.id===me?.id+'_'+level);
+const nwFmtTime=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+function nawawiCulturalReset(){
+ culturalRequests=[];culturalSubs=[];cultSig='';nawawiAccess=[];nawawiAttempts=[];nawawiSettings={enabled:false,durationMin:15,windowMin:0,openedAt:null};
+ nwSeenLocked=new Set();nwLockedInit=false;nwOrphanBusy=new Set();nwGrantSig='';
+ if(nawawiState&&!nawawiState.done){clearInterval(nawawiTick);}nawawiState=null;
+}
+function nawawiCulturalSubscribe(){
+ if(!me||!auth.currentUser)return;
+ const uid=auth.currentUser.uid,ed=editor();
+ subscribe('culturalRequests',query(collection(db,'culturalRequests'),orderBy('createdAt','desc'),limit(100)),v=>{culturalRequests=v;renderCultural();});
+ subscribe('culturalSubs',ed?collection(db,'culturalSubmissions'):query(collection(db,'culturalSubmissions'),where('uid','==',uid)),v=>{culturalSubs=v;renderCultural();});
+ unsubscribe.push(onSnapshot(doc(db,'nawawiSettings','main'),snap=>{
+  nawawiSettings={enabled:false,durationMin:15,windowMin:0,openedAt:null,...(snap.exists()?snap.data():{})};
+  if(nwRunning()&&!nwCanStart())nwFinish('submitted','أغلق المشرف الاختبار أثناء حلّك له');
+  renderNawawi();
+ },e=>{if(e.code!=='permission-denied')console.warn('nawawiSettings',e);}));
+ subscribe('nawawiAccess',ed?collection(db,'nawawiAccess'):query(collection(db,'nawawiAccess'),where('uid','==',uid)),v=>{nawawiAccess=v;renderNawawi();});
+ subscribe('nawawiAttempts',ed?query(collection(db,'nawawiAttempts'),orderBy('startedAt','desc'),limit(1000)):query(collection(db,'nawawiAttempts'),where('uid','==',uid)),v=>{
+  nawawiAttempts=v;
+  if(ed){
+   v.forEach(a=>{if(a.status!=='locked')return;const k=a.id+'_'+cultTs(a.finishedAt);if(nwSeenLocked.has(k))return;nwSeenLocked.add(k);if(nwLockedInit)notify('⚠️ '+(a.name||'طالب')+' خرج من اختبار الأربعين النووية وأُغلق عليه',true);});
+   nwLockedInit=true;
+  }else nwSyncMine();
+  renderNawawi();
+ });
+}
+/* ---------- قفل أي محاولة بدأت ثم ضاعت الجلسة (إغلاق التطبيق أو تحديث الصفحة) ---------- */
+function nwSyncMine(){
+ if(!me||editor())return;
+ nawawiAttempts.forEach(a=>{
+  if(a.uid!==me.id||a.status!=='started')return;
+  if(nawawiState&&nawawiState.attemptId===a.id&&!nawawiState.done)return;
+  if(nwOrphanBusy.has(a.id))return;
+  nwOrphanBusy.add(a.id);
+  let pend=null;try{pend=JSON.parse(localStorage.getItem('nw_pending_'+a.id)||'null');}catch{}
+  const payload=pend||{status:'locked',reason:'أغلق الصفحة أو خرج من التطبيق أثناء الاختبار',score:0,total:NW_Q,percent:0,items:[]};
+  updateDoc(doc(db,'nawawiAttempts',a.id),{...payload,finishedAt:serverTimestamp()}).then(()=>{try{localStorage.removeItem('nw_pending_'+a.id);}catch{}}).catch(()=>nwOrphanBusy.delete(a.id));
+ });
+}
+/* ---------- بدء الاختبار وإنهاؤه ---------- */
+async function nwStart(level){
+ if(!me||editor()||nwRunning())return;
+ if(!nwCanStart())return notify('الاختبار مغلق حاليًا',true);
+ const lv=NW_LEVELS.find(l=>l.id===level);if(!lv)return;
+ const id=me.id+'_'+level;
+ if(nawawiAttempts.some(a=>a.id===id))return notify('سبق أن دخلت هذا المستوى. تواصل مع المشرف إن احتجت إعادته.',true);
+ const dur=Math.max(1,Math.min(180,Number(nawawiSettings.durationMin)||15));
+ if(!confirm(`بدء ${lv.label}؟\n• عدد الأسئلة ${NW_Q} والمدة ${dur} دقيقة.\n• لا تخرج من الصفحة أو التطبيق ولا تبدّل النافذة، وإلا سيُغلق الاختبار عليك فورًا ويُبلَّغ المشرفون باسمك.\n• المحاولة تُحسب مرة واحدة.`))return;
+ const pool=HIFZ_HADITHS.filter(h=>h.n<=lv.count&&NW_META[h.n]);
+ const qs=hifzShuffle(pool).slice(0,NW_Q).map(nwBuild);
+ nawawiState={level:lv,qs,idx:0,attemptId:id,endsAt:Date.now()+dur*60000,done:false,status:'started'};
+ nwRender();
+ try{
+  await setDoc(doc(db,'nawawiAttempts',id),{uid:me.id,name:String(me.fullname||'').slice(0,80),level:lv.id,levelLabel:lv.label,status:'started',durationMin:dur,startedAt:serverTimestamp()});
+ }catch(e){
+  nawawiState=null;nwRender();return notify(cultErr(e),true);
+ }
+ clearInterval(nawawiTick);nawawiTick=setInterval(nwTick,500);nwTick();
+}
+function nwTick(){
+ const s=nawawiState;if(!nwRunning()){clearInterval(nawawiTick);return;}
+ const left=s.endsAt-Date.now(),el=nwEl('nw-timer');
+ if(el){el.textContent=nwFmtTime(left);el.classList.toggle('red',left<60000);}
+ if(left<=0)nwFinish('expired','انتهى وقت الاختبار');
+}
+async function nwFinish(status,reason){
+ const s=nawawiState;if(!s||s.done)return;
+ s.done=true;s.status=status;s.reason=reason||'';clearInterval(nawawiTick);
+ s.qs.forEach(q=>{q.res=nwGradeQ(q);});
+ const right=s.qs.filter(q=>q.res==='right').length,total=s.qs.length,pct=total?Math.round(right*100/total):0;
+ s.result={right,total,pct};
+ const payload={status,reason:String(reason||'').slice(0,160),score:right,total,percent:pct,items:s.qs.map(q=>({h:q.h,type:q.type,prompt:q.snip.slice(0,300),answer:String(q.answer||'').slice(0,200),expected:q.show,st:q.res}))};
+ try{localStorage.setItem('nw_pending_'+s.attemptId,JSON.stringify(payload));}catch{}
+ nwRender();
+ try{
+  await updateDoc(doc(db,'nawawiAttempts',s.attemptId),{...payload,finishedAt:serverTimestamp()});
+  try{localStorage.removeItem('nw_pending_'+s.attemptId);}catch{}
+ }catch(e){console.warn('nawawi save',e);notify('تعذر حفظ نتيجتك الآن؛ سيُعاد الحفظ تلقائيًا عند عودة الاتصال.',true);}
+}
+function nwLeft(reason){if(nwRunning())nwFinish('locked',reason);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)nwLeft('خرج من التطبيق أو انتقل إلى صفحة أخرى');});
+window.addEventListener('pagehide',()=>nwLeft('أغلق الصفحة أو التطبيق'));
+window.addEventListener('blur',()=>{setTimeout(()=>{if(nwRunning()&&!document.hasFocus())nwLeft('غادر نافذة الاختبار');},1200);});
+['copy','cut','paste','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{if(nwRunning()&&e.target&&e.target.closest&&e.target.closest('#nawawi-root'))e.preventDefault();}));
+/* ---------- واجهة الطالب ---------- */
+function nwAnswered(){return nawawiState.qs.filter(q=>String(q.answer||'').trim()).length;}
+function nwInput(v){if(!nwRunning())return;nawawiState.qs[nawawiState.idx].answer=v;nwRefresh();}
+function nwRefresh(){
+ const p=nwEl('nw-progress');if(p)p.textContent=`أجبت على ${nwAnswered()} من ${nawawiState.qs.length}`;
+ document.querySelectorAll('#nw-dots .hifz-dot').forEach((d,i)=>d.classList.toggle('done',!!String(nawawiState.qs[i].answer||'').trim()));
+}
+function nwGo(i,rel){
+ if(!nwRunning())return;
+ const n=rel?nawawiState.idx+i:i;
+ if(n<0||n>=nawawiState.qs.length)return;
+ nawawiState.idx=n;nwRender();
+}
+function nwSubmit(){
+ if(!nwRunning())return;
+ const left=nawawiState.qs.length-nwAnswered();
+ if(left>0&&!confirm('بقي '+left+' سؤال بدون إجابة. تسليم الاختبار الآن؟'))return;
+ if(left===0&&!confirm('تسليم الاختبار الآن؟ لا يمكنك التعديل بعد التسليم.'))return;
+ nwFinish('submitted','');
+}
+function nwExitDone(){nawawiState=null;nwRender();}
+function renderNawawi(){
+ if(currentPage!=='nawawi'||!me)return;
+ if(editor()){
+  const r=nwEl('nawawi-root');if(r)r.innerHTML='';
+  renderNawawiAdmin();return;
+ }
+ if(nwRunning())return;
+ nwRender();
+}
+function nwRender(){
+ const root=nwEl('nawawi-root');if(!root||!me||editor())return;
+ const s=nawawiState;
+ if(s&&s.done){
+  if(s.status==='locked')root.innerHTML=nwLockHtml(s);else root.innerHTML=nwResultHtml(s);
+  return;
+ }
+ if(s){root.innerHTML=nwQuestionHtml(s);const inp=nwEl('nw-answer');if(inp&&!('ontouchstart' in window))inp.focus();nwTick();return;}
+ if(!nwCanStart()){
+  root.innerHTML='<div class="card nw-closed"><i class="fa-solid fa-lock"></i><h3 style="justify-content:center">الاختبار مغلق حاليًا</h3><p class="muted">سيظهر الاختبار هنا عندما يفتحه المشرفون.</p></div>';
+  return;
+ }
+ const dur=Math.max(1,Number(nawawiSettings.durationMin)||15);
+ root.innerHTML=`<div class="card hifz-intro"><h3><i class="fa-solid fa-scroll"></i>اختر مستوى الاختبار</h3>
+  <p class="hint">${NW_Q} أسئلة في كل مستوى، ومدة الاختبار ${dur} دقيقة، وتُحسب المحاولة مرة واحدة لكل مستوى.</p>
+  <div class="notice"><i class="fa-solid fa-triangle-exclamation"></i> <b>تنبيه:</b> إذا خرجت من الصفحة أو التطبيق أو بدّلت النافذة أثناء الاختبار، سيُغلق عليك الاختبار فورًا ويظهر اسمك للمشرفين.</div>
+  <div class="hifz-levels">${NW_LEVELS.map(l=>{
+   const a=nwMyAttempt(l.id);
+   if(a){
+    const st=a.status==='locked'?['nw-locked','fa-lock','أُغلق عليك — راجع المشرف']:a.status==='started'?['nw-locked','fa-hourglass-half','قيد المعالجة']:['nw-done','fa-circle-check',`درجتك ${a.score??0} من ${a.total??NW_Q}`];
+    return `<div class="hifz-level ${st[0]}"><i class="fa-solid ${st[1]}"></i><strong>${l.label}</strong><span>${l.range}</span><small>${safe(st[2])}</small></div>`;
+   }
+   return `<button type="button" class="hifz-level" onclick="nwStart(${l.id})"><i class="fa-solid ${l.icon}"></i><strong>${l.label}</strong><span>${l.range}</span><small>${NW_Q} أسئلة — ${dur} دقيقة</small></button>`;
+  }).join('')}</div></div>`;
+}
+function nwQuestionHtml(s){
+ const q=s.qs[s.idx],t=NW_TYPES[q.type],total=s.qs.length;
+ return `<div class="card nw-noselect">
+  <div class="subhead"><h3><i class="fa-solid fa-scroll"></i>${s.level.label}</h3><span class="pill gold nw-timer" id="nw-timer">--:--</span></div>
+  <div style="margin:6px 0 12px"><span class="pill gold" id="nw-progress">أجبت على ${nwAnswered()} من ${total}</span></div>
+  <div class="hifz-dots" id="nw-dots">${s.qs.map((x,i)=>`<button type="button" class="hifz-dot ${i===s.idx?'current':''} ${String(x.answer||'').trim()?'done':''}" onclick="nwGo(${i})" aria-label="السؤال ${i+1}">${i+1}</button>`).join('')}</div>
+  <div class="hifz-qhead"><span class="pill">السؤال ${s.idx+1} من ${total}</span><span class="pill green">${t.label}</span></div>
+  <h3 style="margin:8px 0 4px;font-size:19px">${t.title}</h3>
+  <p class="hifz-hint">${t.hint}</p>
+  <div class="hifz-prompt">${hifzEsc(q.snip)}${q.more?' <span class="hifz-gap">…</span>':''}</div>
+  <div class="field" style="margin-top:14px"><label for="nw-answer">إجابتك</label><input class="input nw-answer" id="nw-answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.ph}" value="${hifzEsc(q.answer)}" oninput="nwInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();nwGo(1,true);}"></div>
+  <div class="hifz-nav">
+   <button type="button" class="btn outline" onclick="nwGo(-1,true)" ${s.idx===0?'disabled':''}><i class="fa-solid fa-arrow-right"></i>السابق</button>
+   <button type="button" class="btn outline" onclick="nwGo(1,true)" ${s.idx===total-1?'disabled':''}>التالي<i class="fa-solid fa-arrow-left"></i></button>
+  </div>
+  <div class="actions" style="margin-top:14px"><button type="button" class="btn gold" onclick="nwSubmit()"><i class="fa-solid fa-paper-plane"></i>تسليم الاختبار</button></div>
+  <div class="notice" style="margin-bottom:0"><i class="fa-solid fa-shield-halved"></i> لا تخرج من هذه الصفحة حتى تنتهي، وإلا سيُغلق الاختبار عليك.</div>
+ </div>`;
+}
+function nwLockHtml(s){
+ return `<div class="card nw-lockscreen"><i class="fa-solid fa-lock"></i><h3 style="justify-content:center">تم إغلاق الاختبار عليك</h3>
+  <p class="muted">${hifzEsc(s.reason||'خرجت من الاختبار')}. تم إبلاغ المشرفين باسمك، وتقدر تتواصل معهم لإعادة فتحه لك.</p>
+  <div class="actions" style="justify-content:center"><button type="button" class="btn outline" onclick="nwExitDone()"><i class="fa-solid fa-list"></i>رجوع</button></div></div>`;
+}
+function nwItemHtml(it,mine){
+ const st=it.st||'wrong',tl=(NW_TYPES[it.type]||{}).label||'';
+ return `<div class="card hifz-review ${st==='right'?'right':'wrong'}" style="margin:8px 0">
+  <div class="hifz-qhead"><span class="pill">${hifzEsc(tl)}</span><span class="pill ${st==='right'?'green':'red'}">${st==='right'?'صحيحة':st==='empty'?'بدون إجابة':'خاطئة'}</span><span class="pill gold">الحديث ${it.h}</span></div>
+  <div class="hifz-rlabel">الحديث</div><div class="hifz-rtext">${hifzEsc(it.prompt)} <span class="hifz-gap">…</span></div>
+  <div class="hifz-rlabel">${mine?'إجابتك':'إجابة الطالب'}</div><div class="hifz-rtext mine">${st==='empty'?'<span class="muted">لم يجب</span>':hifzEsc(it.answer)}</div>
+  <div class="hifz-rlabel">الإجابة الصحيحة</div><div class="hifz-rtext correct">${hifzEsc(it.expected)}</div></div>`;
+}
+function nwResultHtml(s){
+ const {right,total,pct}=s.result,cls=pct>=80?'green':pct>=50?'gold':'red';
+ const items=s.qs.map(q=>({h:q.h,type:q.type,prompt:q.snip,answer:q.answer,expected:q.show,st:q.res}));
+ return `<div class="card hifz-result-head"><h3><i class="fa-solid fa-flag-checkered"></i>${s.status==='expired'?'انتهى الوقت — ':''}نتيجة ${s.level.label}</h3>
+  <div class="hifz-score ${cls}"><strong>${right}</strong><span>من ${total}</span><em>${pct}%</em></div>
+  ${s.reason?`<p class="muted">${hifzEsc(s.reason)}</p>`:''}
+  <p class="muted tiny">تم حفظ نتيجتك وتظهر للمشرفين. لا يمكن إعادة المستوى إلا بقرار المشرف.</p>
+  <div class="actions"><button type="button" class="btn outline" onclick="nwExitDone()"><i class="fa-solid fa-list"></i>رجوع للمستويات</button></div></div>
+  ${items.map(it=>nwItemHtml(it,true)).join('')}`;
+}
+/* ---------- لوحة المشرفين ---------- */
+const NW_ST={started:['قيد الاختبار','gold'],submitted:['أنهى الاختبار','green'],expired:['انتهى الوقت','gold'],locked:['خرج من التطبيق','red']};
+async function nwToggle(on){
+ if(!editor())return;
+ try{
+  await setDoc(doc(db,'nawawiSettings','main'),{enabled:!!on,...(on?{openedAt:serverTimestamp()}:{}),updatedBy:me.id,updatedAt:serverTimestamp()},{merge:true});
+  await logAdmin(on?'فتح اختبار الأربعين النووية':'إغلاق اختبار الأربعين النووية','');
+  notify(on?'تم فتح الاختبار للطلاب':'تم إغلاق الاختبار');
+ }catch(e){notify(cultErr(e),true);const t=nwEl('nw-toggle');if(t)t.checked=!!nawawiSettings.enabled;}
+}
+async function nwSaveSettings(){
+ if(!editor())return;
+ const d=Math.round(Number(nwEl('nw-duration').value)),w=Math.round(Number(nwEl('nw-window').value)||0);
+ if(!Number.isFinite(d)||d<1||d>180)return notify('مدة الاختبار من 1 إلى 180 دقيقة',true);
+ if(!Number.isFinite(w)||w<0||w>10080)return notify('قيمة الإغلاق التلقائي غير صحيحة',true);
+ try{await setDoc(doc(db,'nawawiSettings','main'),{durationMin:d,windowMin:w,updatedBy:me.id,updatedAt:serverTimestamp()},{merge:true});await logAdmin('تعديل إعدادات اختبار الأربعين النووية',`المدة ${d} دقيقة، إغلاق تلقائي ${w}`);notify('تم حفظ الإعدادات');}catch(e){notify(cultErr(e),true);}
+}
+function nwFillGrant(force){
+ const sel=nwEl('nw-grant-select');if(!sel)return;
+ const q=(nwEl('nw-grant-search').value||'').trim();
+ const list=users.filter(u=>u.active===true&&u.role==='member'&&(!q||String(u.fullname||'').includes(q))).sort((a,b)=>String(a.fullname).localeCompare(String(b.fullname),'ar'));
+ const sig=q+'|'+list.map(u=>u.id).join(',');
+ if(!force&&sig===nwGrantSig)return;nwGrantSig=sig;
+ const keep=sel.value;
+ sel.innerHTML=list.length?list.map(u=>`<option value="${safe(u.id)}">${safe(u.fullname)}</option>`).join(''):'<option value="">لا يوجد طلاب</option>';
+ if(list.some(u=>u.id===keep))sel.value=keep;
+}
+async function nwGrant(){
+ if(!editor())return;const id=nwEl('nw-grant-select').value,u=users.find(x=>x.id===id);
+ if(!u)return notify('اختر طالبًا',true);
+ try{await setDoc(doc(db,'nawawiAccess',id),{uid:id,name:String(u.fullname||'').slice(0,80),grantedBy:me.id,createdAt:serverTimestamp()});await logAdmin('فتح اختبار الأربعين النووية لطالب',u.fullname);notify('تم فتح الاختبار لـ '+u.fullname);}catch(e){notify(cultErr(e),true);}
+}
+async function nwRevoke(id){
+ if(!editor())return;
+ try{await deleteDoc(doc(db,'nawawiAccess',id));notify('تم سحب الفتح الخاص');}catch(e){notify(cultErr(e),true);}
+}
+async function nwReopen(id){
+ if(!editor())return;const a=nawawiAttempts.find(x=>x.id===id);if(!a||!confirm('إعادة فتح '+a.levelLabel+' للطالب '+a.name+'؟ سيُحذف سجل محاولته ويقدر يدخل من جديد.'))return;
+ try{
+  const b=writeBatch(db);
+  b.delete(doc(db,'nawawiAttempts',id));
+  b.set(doc(db,'nawawiAccess',a.uid),{uid:a.uid,name:a.name||'',grantedBy:me.id,createdAt:serverTimestamp()});
+  await b.commit();await logAdmin('إعادة فتح اختبار الأربعين النووية',a.name+' — '+a.levelLabel);notify('تمت إعادة الفتح للطالب');
+ }catch(e){notify(cultErr(e),true);}
+}
+async function nwDeleteAttempt(id){
+ if(!editor())return;const a=nawawiAttempts.find(x=>x.id===id);if(!a||!confirm('حذف نتيجة '+a.name+'؟'))return;
+ try{await deleteDoc(doc(db,'nawawiAttempts',id));nwOpenReview.delete(id);notify('تم الحذف');}catch(e){notify(cultErr(e),true);}
+}
+async function nwDeleteShown(){
+ if(!editor())return;const ids=[...nwShownIds];if(!ids.length)return notify('لا توجد نتائج معروضة',true);
+ if(!confirm('حذف '+ids.length+' نتيجة معروضة؟'))return;
+ try{for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(id=>b.delete(doc(db,'nawawiAttempts',id)));await b.commit();}ids.forEach(id=>nwOpenReview.delete(id));await logAdmin('حذف نتائج اختبار الأربعين النووية',ids.length+' نتيجة');notify('تم الحذف');}catch(e){notify(cultErr(e),true);}
+}
+function nwToggleReview(id){if(nwOpenReview.has(id))nwOpenReview.delete(id);else nwOpenReview.add(id);renderNawawiAdmin();}
+function renderNawawiAdmin(){
+ if(!editor()||!nwEl('nawawi-admin'))return;
+ const on=nwOpenNow();
+ const t=nwEl('nw-toggle');if(t)t.checked=!!nawawiSettings.enabled;
+ const lb=nwEl('nw-state-label');
+ if(lb){
+  const expired=nawawiSettings.enabled&&!on;
+  lb.textContent=on?'مفتوح للطلاب':expired?'أُغلق تلقائيًا':'مغلق';lb.className='pill '+(on?'green':expired?'gold':'red');
+ }
+ const d=nwEl('nw-duration');if(d&&document.activeElement!==d)d.value=nawawiSettings.durationMin||15;
+ const w=nwEl('nw-window');if(w&&document.activeElement!==w)w.value=nawawiSettings.windowMin||0;
+ nwFillGrant();
+ const al=nwEl('nw-access-list');
+ if(al)al.innerHTML=nawawiAccess.length?nawawiAccess.map(a=>`<span class="nw-chip">${safe(a.name||users.find(u=>u.id===a.uid)?.fullname||a.uid)}<button type="button" title="سحب الفتح" onclick="nwRevoke('${safe(a.id)}')">×</button></span>`).join(''):'<span class="muted tiny">لا يوجد طلاب محددون.</span>';
+ const locked=nawawiAttempts.filter(a=>a.status==='locked');
+ const lc=nwEl('nw-locked-card');if(lc)lc.classList.toggle('hidden',!locked.length);
+ const cnt=nwEl('nw-locked-count');if(cnt)cnt.textContent=locked.length;
+ const ll=nwEl('nw-locked-list');
+ if(ll)ll.innerHTML=locked.map(a=>`<div class="mini-row"><div><b>${safe(a.name)}</b> <span class="pill">${safe(a.levelLabel||'')}</span><small>${safe(a.reason||'خرج من التطبيق')} — ${fmt(a.finishedAt||a.startedAt)}</small></div><button type="button" class="btn sm green" onclick="nwReopen('${safe(a.id)}')"><i class="fa-solid fa-lock-open"></i> إعادة فتح</button></div>`).join('');
+ const q=(nwEl('nw-admin-search').value||'').trim(),lv=nwEl('nw-admin-level').value,st=nwEl('nw-admin-status').value;
+ const rows=nawawiAttempts.filter(a=>(lv==='all'||String(a.level)===lv)&&(st==='all'||a.status===st)&&(!q||String(a.name||'').includes(q)));
+ nwShownIds=rows.map(a=>a.id);
+ const ac=nwEl('nw-admin-count');if(ac)ac.textContent=rows.length+' نتيجة';
+ const body=nwEl('nw-admin-body');if(!body)return;
+ body.innerHTML=rows.length?rows.map(a=>{
+  const s=NW_ST[a.status]||[a.status,''],open=nwOpenReview.has(a.id),has=Array.isArray(a.items)&&a.items.length;
+  const pct=a.total?Math.round((a.score||0)*100/a.total):0;
+  return `<tr><td>${safe(a.name)}</td><td>${safe(a.levelLabel||a.level)}</td><td><span class="pill ${s[1]}">${s[0]}</span>${a.reason&&a.status!=='submitted'?`<small class="muted" style="display:block">${safe(a.reason)}</small>`:''}</td><td>${a.status==='started'?'—':`${a.score??0} / ${a.total??NW_Q} <small class="muted">(${pct}%)</small>`}</td><td>${fmt(a.finishedAt||a.startedAt)}</td><td style="white-space:nowrap">${has?`<button type="button" class="btn sm outline" onclick="nwToggleReview('${safe(a.id)}')"><i class="fa-solid fa-eye"></i> ${open?'إخفاء':'مراجعة'}</button> `:''}${a.status==='locked'||a.status==='started'?`<button type="button" class="btn sm green" onclick="nwReopen('${safe(a.id)}')"><i class="fa-solid fa-lock-open"></i> إعادة فتح</button> `:''}<button type="button" class="btn sm red" onclick="nwDeleteAttempt('${safe(a.id)}')"><i class="fa-solid fa-trash"></i></button></td></tr>`
+   +(open&&has?`<tr><td colspan="6">${a.items.map(it=>nwItemHtml(it,false)).join('')}</td></tr>`:'');
+ }).join(''):'<tr><td colspan="6" class="muted" style="text-align:center">لا توجد نتائج.</td></tr>';
+}
+setInterval(()=>{if(currentPage==='nawawi'&&me&&!editor()&&!nawawiState)renderNawawi();},15000);
+Object.assign(window,{cultCreate,cultSubmit,cultDownloadAtt,cultDownloadSub,cultDeleteSub,cultDeleteRequest,cultSetDeadline,renderCultural,nwStart,nwGo,nwInput,nwSubmit,nwExitDone,nwToggle,nwSaveSettings,nwFillGrant,nwGrant,nwRevoke,nwReopen,nwDeleteAttempt,nwDeleteShown,nwToggleReview,renderNawawiAdmin});
+
 Object.assign(window,{hifzStart,hifzGo,hifzInput,hifzClear,hifzToggleMic,hifzSubmit,hifzExit,hifzRetry,renderHifzAdmin,hifzToggleReview,hifzDeleteResult,hifzDeleteShown,enableDeviceNotifications,disableDeviceNotifications,savePushPreferences,openQuestionReopenManager,closeQuestionReopenManager,filterQuestionReopenUsers,saveQuestionReopens,revokeQuestionReopen,setLoginChoice,handleQuickEmailLogin,completeEmailLink,handleProfileCompletion,togglePasswordMethod,markSiteSettingsDirty,resetSiteSettingsForm,saveSiteSettings,moveSiteSection,handlePasswordReset,archiveContest,archiveQuestion,showAttendanceDetails,renderAttendanceReport,publishQuestion,closeQuestion,sendQuestionAnswer,gradeQuestionAnswer,chooseTheme,closeAnnouncementPopup,saveDailyActivity,deleteDailyActivity,editDailyActivity,clearDailyActivityEditor,openGroupChoice,postponeGroupChoice,joinMyGroup,changeGroupPoints,togglePointsVisibility,showManualAttendance,submitManualAttendance,switchAuth,handleLogin,handleRegister,handleLogout,showPage,searchMemberFromTop,renderMembers,renderGroups,assignGroup,renameGroup,chooseGroupRestore,restoreGroupsFromBackup,fillCalcMembers,setCalc,changePoints,toggleModerator,editMemberName,disableMember,renderHistory,undoLog,createAttendance,showSessionQR,showAttendees,closeSession,confirmAttendance,addSpeech,removeSpeech,createContest,joinContest,scoreContest,prizeContest,postAnnouncement,removeAnnouncement,renderNotifications,downloadBackup,chooseRestore,restoreBackup,resetAllPoints});
 
 </script>
